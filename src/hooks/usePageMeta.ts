@@ -6,6 +6,8 @@ export interface PageMetaOptions {
   title: string
   description?: string
   image?: string
+  imageAlt?: string
+  keywords?: string[]
   path?: string
 }
 
@@ -22,6 +24,10 @@ function setMetaTag(attribute: 'name' | 'property', key: string, content: string
   element.content = content
 }
 
+function removeMetaTag(attribute: 'name' | 'property', key: string) {
+  document.querySelector(`meta[${attribute}="${key}"]`)?.remove()
+}
+
 function toAbsoluteUrl(url: string): string {
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url
@@ -31,11 +37,13 @@ function toAbsoluteUrl(url: string): string {
   return `${base}${url.startsWith('/') ? url : `/${url}`}`
 }
 
-export function usePageMeta({ title, description, image, path }: PageMetaOptions) {
+export function usePageMeta({ title, description, image, imageAlt, keywords, path }: PageMetaOptions) {
   const location = useLocation()
   const pagePath = path ?? `${location.pathname}${location.search}`
   const pageDescription = description ?? DEFAULT_DESCRIPTION
   const pageImage = image ?? DEFAULT_OG_IMAGE
+  const pageImageAlt = imageAlt ?? `${SITE_NAME} – sportfiske i centrala Skåne`
+  const pageKeywords = keywords?.join(', ')
 
   useEffect(() => {
     const fullTitle = `${title} – ${SITE_NAME}`
@@ -44,12 +52,17 @@ export function usePageMeta({ title, description, image, path }: PageMetaOptions
 
     document.title = fullTitle
     setMetaTag('name', 'description', pageDescription)
+    if (pageKeywords) {
+      setMetaTag('name', 'keywords', pageKeywords)
+    } else {
+      removeMetaTag('name', 'keywords')
+    }
     setMetaTag('property', 'og:title', fullTitle)
     setMetaTag('property', 'og:description', pageDescription)
     setMetaTag('property', 'og:image', imageUrl)
     setMetaTag('property', 'og:image:width', '1024')
     setMetaTag('property', 'og:image:height', '537')
-    setMetaTag('property', 'og:image:alt', `${SITE_NAME} – sportfiske i centrala Skåne`)
+    setMetaTag('property', 'og:image:alt', pageImageAlt)
     setMetaTag('name', 'twitter:card', 'summary_large_image')
     setMetaTag('name', 'twitter:title', fullTitle)
     setMetaTag('name', 'twitter:description', pageDescription)
@@ -58,5 +71,5 @@ export function usePageMeta({ title, description, image, path }: PageMetaOptions
     setMetaTag('property', 'og:type', 'website')
     setMetaTag('property', 'og:site_name', SITE_NAME)
     setMetaTag('property', 'og:locale', 'sv_SE')
-  }, [title, pageDescription, pageImage, pagePath])
+  }, [title, pageDescription, pageImage, pageImageAlt, pageKeywords, pagePath])
 }

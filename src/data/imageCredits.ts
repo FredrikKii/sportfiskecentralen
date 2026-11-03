@@ -68,6 +68,15 @@ export const imageCredits: ImageCreditData[] = [
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
   },
   {
+    id: 'abborre-ringsjon-hosten-2026',
+    title: 'Abborre från Ringsjön',
+    author: 'Fredrik Eriksson',
+    sourceName: 'Sportfiskecentralen',
+    sourceUrl: '/artiklar/abborrfiske-ringsjon-hosten-2026',
+    license: 'Egen bild',
+    licenseUrl: '/credits',
+  },
+  {
     id: 'vaxsjon-hero',
     title: 'Vaxsjön',
     author: 'Jorchr',

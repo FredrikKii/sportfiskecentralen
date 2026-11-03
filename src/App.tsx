@@ -10,6 +10,8 @@ import Waters from './pages/Waters'
 import WaterDetail from './pages/WaterDetail'
 import Reports from './pages/Reports'
 import ReportDetail from './pages/ReportDetail'
+import Articles from './pages/Articles'
+import ArticleDetail from './pages/ArticleDetail'
 import Guides from './pages/Guides'
 import GuideDetail from './pages/GuideDetail'
 import Contact from './pages/Contact'
@@ -32,6 +34,8 @@ export default function App() {
           <Route path="/fiskevatten/:id" element={<WaterDetail />} />
           <Route path="/rapporter" element={<Reports />} />
           <Route path="/rapporter/:id" element={<ReportDetail />} />
+          <Route path="/artiklar" element={<Articles />} />
+          <Route path="/artiklar/:id" element={<ArticleDetail />} />
           <Route path="/guider" element={<Guides />} />
           <Route path="/guider/:id" element={<GuideDetail />} />
           <Route path="/kontakt" element={<Contact />} />

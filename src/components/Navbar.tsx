@@ -5,6 +5,7 @@ const navLinks = [
   { to: '/', label: 'Hem' },
   { to: '/fiskevatten', label: 'Fiskevatten' },
   { to: '/rapporter', label: 'Rapporter' },
+  { to: '/artiklar', label: 'Artiklar' },
   { to: '/guider', label: 'Guider' },
   { to: '/kontakt', label: 'Kontakt' },
 ]

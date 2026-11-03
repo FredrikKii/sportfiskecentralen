@@ -1,3 +1,4 @@
+import { articles } from '../data/articles'
 import { guides } from '../data/guides'
 import { reports } from '../data/reports'
 import { waterIds } from '../data/waterIds'
@@ -22,6 +23,13 @@ export function getSitemapEntries(): SitemapEntry[] {
     ...reports.map((report) => ({
       path: `/rapporter/${report.id}`,
       lastmod: report.date,
+      changefreq: 'monthly' as const,
+      priority: 0.7,
+    })),
+    { path: '/artiklar', changefreq: 'weekly', priority: 0.8 },
+    ...articles.map((article) => ({
+      path: `/artiklar/${article.id}`,
+      lastmod: article.date,
       changefreq: 'monthly' as const,
       priority: 0.7,
     })),
