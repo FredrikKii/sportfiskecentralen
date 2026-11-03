@@ -1,7 +1,16 @@
+export interface ReportImage {
+  imageKey: string
+  alt: string
+  caption: string
+  creditId?: string
+  width: number
+  height: number
+}
+
 export type ReportBlock =
   | { type: 'paragraph'; text: string; lead?: boolean }
   | { type: 'heading'; text: string }
-  | { type: 'image'; imageKey: string; alt: string; caption: string; creditId?: string }
+  | ({ type: 'image' } & ReportImage)
 
 export interface Report {
   id: string
@@ -17,6 +26,8 @@ export interface Report {
   author: string
   imageKey?: string
   imageAlt?: string
+  hero?: ReportImage
+  relatedGuideIds?: string[]
   content: string[]
   blocks?: ReportBlock[]
 }
@@ -28,12 +39,7 @@ export const reports: Report[] = [
     seoTitle: 'Abborrfiske i Ringsjön – Hösten 2026',
     description:
       'Höstens abborrfiske i Ringsjön har levererat 20–50 abborrar per pass. Läs om free-rig, heta beten och varför skymningen fiskat bäst.',
-    keywords: [
-      'Abborrfiske Ringsjön',
-      'Free-rig abborre',
-      'abborrfiske Skåne',
-      'höstfiske abborre',
-    ],
+    keywords: ['abborrfiske i Ringsjön', 'free-rig abborre', 'abborrfiske i Skåne'],
     date: '2026-11-03',
     location: 'Ringsjön, Skåne',
     waterId: 'ringsjoarna',
@@ -41,14 +47,23 @@ export const reports: Report[] = [
     author: 'Fredrik Eriksson',
     excerpt:
       'Under mina senaste pass i Ringsjön har jag landat 20–50 abborrar, mest i skymningen och mest på free-rig. Toppfisken har stannat på 36 centimeter.',
-    imageKey: 'abborre',
-    imageAlt: 'Abborre hållen upp framför Ringsjön i kvällsljus',
+    imageKey: 'solnedgang',
+    imageAlt: 'Solnedgång över Ringsjön med orange himmel, spegling i vattnet och fåglar över trädlinjen',
+    hero: {
+      imageKey: 'solnedgang',
+      alt: 'Solnedgång över Ringsjön med orange himmel, spegling i vattnet och fåglar över trädlinjen',
+      caption: 'Skymning över Ringsjön under höstens abborrpass.',
+      creditId: 'solnedgang-ringsjon-hosten-2026',
+      width: 1600,
+      height: 900,
+    },
+    relatedGuideIds: ['abborrfiske-skane'],
     content: [],
     blocks: [
       {
         type: 'paragraph',
         lead: true,
-        text: 'Hösten har bjudit på riktigt bra mängdfiske efter abborre i Ringsjön. Under mina senaste fiskepass har fångsterna legat på mellan 20 och 50 abborrar per pass, där framför allt skymningen har levererat. Free-rig har varit den klart hetaste metoden.',
+        text: 'Hösten har bjudit på riktigt bra mängdfiske efter abborre i [Ringsjön](/fiskevatten/ringsjoarna). Under mina senaste fiskepass har fångsterna legat på mellan 20 och 50 abborrar per pass, där framför allt skymningen har levererat. Free-rig har varit den klart hetaste metoden.',
       },
       { type: 'heading', text: 'Skymningen har varit nyckeln' },
       {
@@ -62,9 +77,11 @@ export const reports: Report[] = [
       {
         type: 'image',
         imageKey: 'abborre',
-        alt: 'Abborre hållen upp framför Ringsjön i kvällsljus',
+        alt: 'Abborre med röda fenor hållen upp framför Ringsjön i kvällsljus',
         caption: 'En av många abborrar från höstens fiskepass i Ringsjön.',
         creditId: 'abborre-ringsjon-hosten-2026',
+        width: 1000,
+        height: 1333,
       },
       {
         type: 'paragraph',
@@ -83,6 +100,15 @@ export const reports: Report[] = [
         type: 'paragraph',
         text: 'Med free-rig har jag kunnat fiska betena långsamt och nära botten, med tydliga pauser och ett naturligt fall. Huggen har kommit både när betet sjunkit mot botten och när det legat stilla.',
       },
+      {
+        type: 'image',
+        imageKey: 'maskjigg',
+        alt: 'Gul ribbad mjukplast på free-rig-krok, hållen över vattnet från en båt',
+        caption: 'Mjukplast på free-rig, fiskad långsamt nära botten.',
+        creditId: 'maskjigg-ringsjon-hosten-2026',
+        width: 1000,
+        height: 1778,
+      },
       { type: 'heading', text: 'Gott om abborre – men var är de stora?' },
       {
         type: 'paragraph',
@@ -95,7 +121,11 @@ export const reports: Report[] = [
       { type: 'heading', text: 'Inför det fortsatta höstfisket' },
       {
         type: 'paragraph',
-        text: 'Med höstens resultat i ryggen är min plan att fortsätta utforska Ringsjön och försöka hitta de större individerna. Free-rig kommer definitivt att få fortsatt förtroende, men jag ska också testa andra metoder.',
+        text: 'Med höstens resultat i ryggen är min plan att fortsätta utforska [Ringsjön](/fiskevatten/ringsjoarna) och försöka hitta de större individerna. Free-rig kommer definitivt att få fortsatt förtroende, men jag ska också testa andra metoder.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Mer om säsonger och metoder finns i guiden om [abborrfiske i Skåne](/guider/abborrfiske-skane).',
       },
       {
         type: 'paragraph',
