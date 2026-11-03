@@ -23,18 +23,22 @@ export default function Reports() {
   )
 
   const filteredReports = useMemo(() => {
-    return reports.filter((report) => {
-      const matchesSpecies = !speciesFilter || report.species.includes(speciesFilter)
-      const matchesQuery = matchesSearch(
-        query,
-        report.title,
-        report.excerpt,
-        report.location,
-        report.author,
-        ...report.species,
-      )
-      return matchesSpecies && matchesQuery
-    })
+    return reports
+      .filter((report) => {
+        const matchesSpecies = !speciesFilter || report.species.includes(speciesFilter)
+        const matchesQuery = matchesSearch(
+          query,
+          report.title,
+          report.excerpt,
+          report.description ?? '',
+          report.location,
+          report.author,
+          ...report.species,
+          ...(report.keywords ?? []),
+        )
+        return matchesSpecies && matchesQuery
+      })
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   }, [query, speciesFilter])
 
   function resetFilters() {

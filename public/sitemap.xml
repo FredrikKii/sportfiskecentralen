@@ -51,6 +51,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sportfiskecentralen.se/rapporter/abborrfiske-ringsjon-hosten-2026</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://sportfiskecentralen.se/rapporter/abborre-gamla-bo-kanalen</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -95,17 +101,6 @@
   <url>
     <loc>https://sportfiskecentralen.se/rapporter/mete-vaxsjon</loc>
     <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sportfiskecentralen.se/artiklar</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sportfiskecentralen.se/artiklar/abborrfiske-ringsjon-hosten-2026</loc>
-    <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

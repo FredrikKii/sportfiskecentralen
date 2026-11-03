@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Navigate, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import SmoothScroll from './components/SmoothScroll'
@@ -10,8 +10,6 @@ import Waters from './pages/Waters'
 import WaterDetail from './pages/WaterDetail'
 import Reports from './pages/Reports'
 import ReportDetail from './pages/ReportDetail'
-import Articles from './pages/Articles'
-import ArticleDetail from './pages/ArticleDetail'
 import Guides from './pages/Guides'
 import GuideDetail from './pages/GuideDetail'
 import Contact from './pages/Contact'
@@ -34,8 +32,11 @@ export default function App() {
           <Route path="/fiskevatten/:id" element={<WaterDetail />} />
           <Route path="/rapporter" element={<Reports />} />
           <Route path="/rapporter/:id" element={<ReportDetail />} />
-          <Route path="/artiklar" element={<Articles />} />
-          <Route path="/artiklar/:id" element={<ArticleDetail />} />
+          <Route path="/artiklar" element={<Navigate to="/rapporter" replace />} />
+          <Route
+            path="/artiklar/abborrfiske-ringsjon-hosten-2026"
+            element={<Navigate to="/rapporter/abborrfiske-ringsjon-hosten-2026" replace />}
+          />
           <Route path="/guider" element={<Guides />} />
           <Route path="/guider/:id" element={<GuideDetail />} />
           <Route path="/kontakt" element={<Contact />} />

@@ -72,7 +72,7 @@ export const imageCredits: ImageCreditData[] = [
     title: 'Abborre från Ringsjön',
     author: 'Fredrik Eriksson',
     sourceName: 'Sportfiskecentralen',
-    sourceUrl: '/artiklar/abborrfiske-ringsjon-hosten-2026',
+    sourceUrl: '/rapporter/abborrfiske-ringsjon-hosten-2026',
     license: 'Egen bild',
     licenseUrl: '/credits',
   },

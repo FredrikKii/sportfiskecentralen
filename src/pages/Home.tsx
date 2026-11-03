@@ -4,12 +4,10 @@ import SeasonBanner from '../components/SeasonBanner'
 import SectionTitle from '../components/SectionTitle'
 import WaterCard from '../components/WaterCard'
 import ReportCard from '../components/ReportCard'
-import ArticleCard from '../components/ArticleCard'
 import GuideCard from '../components/GuideCard'
 import Newsletter from '../components/Newsletter'
 import { waters } from '../data/waters'
 import { reports } from '../data/reports'
-import { articles } from '../data/articles'
 import { guides } from '../data/guides'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -24,10 +22,6 @@ export default function Home() {
   const featuredGuides = guides.slice(0, 8)
 
   const latestReports = [...reports]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 3)
-
-  const latestArticles = [...articles]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3)
 
@@ -91,33 +85,6 @@ export default function Home() {
               className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-cream/50 uppercase transition-colors hover:text-cream"
             >
               Skicka din egen rapport
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-white/5 bg-charcoal-light/50 py-20" aria-labelledby="articles-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            id="articles-heading"
-            label="Artiklar"
-            title="Från de senaste passen"
-            description="Egna observationer från vattnet – fångstantal, beten och när fisken faktiskt varit igång."
-          />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {latestArticles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Link
-              to="/artiklar"
-              className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-sand uppercase transition-colors hover:text-cream"
-            >
-              Alla artiklar
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
             </Link>
           </div>
         </div>

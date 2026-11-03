@@ -1,5 +1,5 @@
 import abborre from '../assets/abborre.jpg'
 
-export const articleImages: Record<string, string> = {
+export const reportImages: Record<string, string> = {
   abborre,
 }

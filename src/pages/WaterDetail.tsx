@@ -3,7 +3,7 @@ import BackLink from '../components/BackLink'
 import PageHeader from '../components/PageHeader'
 import WaterCard from '../components/WaterCard'
 import { waters } from '../data/waters'
-import { articles } from '../data/articles'
+import { reports } from '../data/reports'
 import { getById } from '../utils/helpers'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
@@ -108,19 +108,19 @@ export default function WaterDetail() {
               </dl>
             </div>
 
-            {articles.some((article) => article.waterId === water.id) && (
+            {reports.some((report) => report.waterId === water.id) && (
               <div className="rounded-sm border border-white/5 bg-charcoal-light p-6">
-                <h2 className="mb-4 font-serif text-xl text-cream">Artiklar från vattnet</h2>
+                <h2 className="mb-4 font-serif text-xl text-cream">Rapporter från vattnet</h2>
                 <ul className="space-y-3">
-                  {articles
-                    .filter((article) => article.waterId === water.id)
-                    .map((article) => (
-                      <li key={article.id}>
+                  {reports
+                    .filter((report) => report.waterId === water.id)
+                    .map((report) => (
+                      <li key={report.id}>
                         <Link
-                          to={`/artiklar/${article.id}`}
+                          to={`/rapporter/${report.id}`}
                           className="text-sm leading-relaxed text-sand underline decoration-sand/40 underline-offset-2 transition-colors hover:text-cream"
                         >
-                          {article.title}
+                          {report.title}
                         </Link>
                       </li>
                     ))}
