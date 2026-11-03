@@ -104,7 +104,7 @@ export const reports: Report[] = [
         type: 'image',
         imageKey: 'maskjigg',
         alt: 'Gul ribbad mjukplast på free-rig-krok, hållen över vattnet från en båt',
-        caption: 'Mjukplast på free-rig, fiskad långsamt nära botten.',
+        caption: 'Nedworm på free-rig, fiskad långsamt nära botten.',
         creditId: 'maskjigg-ringsjon-hosten-2026',
         width: 1000,
         height: 1778,
