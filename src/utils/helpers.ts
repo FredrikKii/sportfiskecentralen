@@ -1,7 +1,7 @@
-import type { Locale } from '../i18n/locale'
+import { DATE_LOCALES, type Locale } from '../i18n/locale'
 
 export function formatDate(dateString: string, locale: Locale = 'sv'): string {
-  return new Date(dateString).toLocaleDateString(locale === 'en' ? 'en-GB' : 'sv-SE', {
+  return new Date(dateString).toLocaleDateString(DATE_LOCALES[locale], {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

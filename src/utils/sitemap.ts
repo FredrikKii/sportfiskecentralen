@@ -1,7 +1,7 @@
 import { guides } from '../data/guides'
 import { reports } from '../data/reports'
 import { waterIds } from '../data/waterIds'
-import { localizePath } from '../i18n/locale'
+import { LOCALES, localizePath } from '../i18n/locale'
 
 export interface SitemapAlternate {
   hreflang: string
@@ -18,17 +18,16 @@ export interface SitemapEntry {
 
 function withLanguages(entry: Omit<SitemapEntry, 'alternates' | 'path'> & { path: string }): SitemapEntry[] {
   const swedish = entry.path
-  const english = localizePath(swedish, 'en')
   const alternates: SitemapAlternate[] = [
-    { hreflang: 'sv', path: swedish },
-    { hreflang: 'en', path: english },
+    ...LOCALES.map((locale) => ({ hreflang: locale, path: localizePath(swedish, locale) })),
     { hreflang: 'x-default', path: swedish },
   ]
 
-  return [
-    { ...entry, path: swedish, alternates },
-    { ...entry, path: english, alternates },
-  ]
+  return LOCALES.map((locale) => ({
+    ...entry,
+    path: localizePath(swedish, locale),
+    alternates,
+  }))
 }
 
 export function getSitemapEntries(): SitemapEntry[] {

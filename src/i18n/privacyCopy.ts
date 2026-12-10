@@ -1,3 +1,4 @@
+import { da as daPolicy, de as dePolicy, nl as nlPolicy } from './privacy-extra'
 import type { Locale } from './locale'
 
 export type PolicyBlock =
@@ -229,4 +230,10 @@ const en: PolicySection[] = [
   },
 ]
 
-export const privacyCopy: Record<Locale, PolicySection[]> = { sv, en }
+export const privacyCopy: Record<Locale, PolicySection[]> = {
+  sv,
+  en,
+  de: dePolicy,
+  da: daPolicy,
+  nl: nlPolicy,
+}

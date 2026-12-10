@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_NAME } from '../config/site'
-import { localeFromPath, localizePath, ogLocale, toSwedishPath } from '../i18n/locale'
+import { LOCALES, localeFromPath, localizePath, ogLocale, toSwedishPath } from '../i18n/locale'
 import { messages } from '../i18n/messages'
 
 export interface PageMetaOptions {
@@ -74,7 +74,7 @@ export function usePageMeta({
   const pageKeywords = keywords?.join(', ')
   const pageOgType = ogType ?? 'website'
   const swedishPath = toSwedishPath(pagePath.split('?')[0])
-  const englishPath = localizePath(swedishPath, 'en')
+  const localizedPaths = LOCALES.map((code) => localizePath(swedishPath, code)).join('|')
 
   useEffect(() => {
     const fullTitle = `${title} – ${SITE_NAME}`
@@ -82,7 +82,7 @@ export function usePageMeta({
     const imageUrl = absoluteUrl(pageImage)
 
     document.title = fullTitle
-    document.documentElement.lang = locale === 'en' ? 'en' : 'sv'
+    document.documentElement.lang = locale
     setMetaTag('name', 'description', pageDescription)
     if (pageKeywords) {
       setMetaTag('name', 'keywords', pageKeywords)
@@ -90,9 +90,23 @@ export function usePageMeta({
       removeMetaTag('name', 'keywords')
     }
     setLink('canonical', canonical === false ? null : absoluteUrl(pagePath.split('?')[0]))
-    setLink('alternate', absoluteUrl(swedishPath), 'sv')
-    setLink('alternate', absoluteUrl(englishPath), 'en')
+    const alternateLangs = new Set<string>([...LOCALES, 'x-default'])
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => {
+      const lang = node.getAttribute('hreflang')
+      if (lang && !alternateLangs.has(lang)) node.remove()
+    })
+    for (const code of LOCALES) {
+      setLink('alternate', absoluteUrl(localizePath(swedishPath, code)), code)
+    }
     setLink('alternate', absoluteUrl(swedishPath), 'x-default')
+    document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((node) => node.remove())
+    for (const code of LOCALES) {
+      if (code === locale) continue
+      const element = document.createElement('meta')
+      element.setAttribute('property', 'og:locale:alternate')
+      element.content = ogLocale(code)
+      document.head.appendChild(element)
+    }
     setMetaTag('property', 'og:title', fullTitle)
     setMetaTag('property', 'og:description', pageDescription)
     setMetaTag('property', 'og:image', imageUrl)
@@ -107,7 +121,6 @@ export function usePageMeta({
     setMetaTag('property', 'og:type', pageOgType)
     setMetaTag('property', 'og:site_name', SITE_NAME)
     setMetaTag('property', 'og:locale', ogLocale(locale))
-    setMetaTag('property', 'og:locale:alternate', ogLocale(locale === 'en' ? 'sv' : 'en'))
   }, [
     title,
     pageDescription,
@@ -121,6 +134,6 @@ export function usePageMeta({
     pageOgType,
     locale,
     swedishPath,
-    englishPath,
+    localizedPaths,
   ])
 }

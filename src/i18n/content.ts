@@ -7,14 +7,7 @@ import type { Report, ReportBlock } from '../data/reports'
 import { reports } from '../data/reports'
 import type { Water } from '../data/waters'
 import { waters } from '../data/waters'
-import {
-  creditCopy,
-  guideCopy,
-  reportCopy,
-  waterCopy,
-  type SectionCopy,
-  type TextPatch,
-} from './en'
+import { contentFor, type SectionCopy, type TextPatch } from './copies'
 import { translateTerm } from './glossary'
 import { localizePath, type Locale } from './locale'
 import { useLocale } from './LocaleProvider'
@@ -32,7 +25,8 @@ function patchBlock(block: ReportBlock, patch?: TextPatch): ReportBlock {
 }
 
 export function localizeReport(report: Report, locale: Locale): Report {
-  if (locale === 'sv') return report
+  const reportCopy = contentFor(locale)?.reportCopy
+  if (!reportCopy) return report
   const copy = reportCopy[report.id]
   if (!copy) return report
 
@@ -63,7 +57,8 @@ function patchSection(section: GuideSection, copy?: SectionCopy): GuideSection {
 }
 
 export function localizeGuide(guide: Guide, locale: Locale): Guide {
-  if (locale === 'sv') return guide
+  const guideCopy = contentFor(locale)?.guideCopy
+  if (!guideCopy) return guide
   const copy = guideCopy[guide.id]
   if (!copy) return guide
 
@@ -77,7 +72,8 @@ export function localizeGuide(guide: Guide, locale: Locale): Guide {
 }
 
 export function localizeWater(water: Water, locale: Locale): Water {
-  if (locale === 'sv') return water
+  const waterCopy = contentFor(locale)?.waterCopy
+  if (!waterCopy) return water
   const copy = waterCopy[water.id]
   if (!copy) return water
 
@@ -101,7 +97,7 @@ export function localizeCredit(
   locale: Locale,
   localize: (path: string) => string,
 ): ImageCreditData {
-  const copy = locale === 'en' ? creditCopy[credit.id] : undefined
+  const copy = contentFor(locale)?.creditCopy[credit.id]
   return {
     ...credit,
     title: copy?.title ?? credit.title,

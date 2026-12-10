@@ -1,10 +1,15 @@
+import { da, de, nl } from './extra-messages'
+import type { Locale } from './locale'
 import { useLocale } from './LocaleProvider'
 
 const sv = {
   language: {
     label: 'Språk',
     sv: 'Svenska',
-    en: 'Engelska',
+    en: 'English',
+    de: 'Deutsch',
+    da: 'Dansk',
+    nl: 'Nederlands',
   },
   nav: {
     home: 'Hem',
@@ -233,8 +238,11 @@ const sv = {
 const en: typeof sv = {
   language: {
     label: 'Language',
-    sv: 'Swedish',
+    sv: 'Svenska',
     en: 'English',
+    de: 'Deutsch',
+    da: 'Dansk',
+    nl: 'Nederlands',
   },
   nav: {
     home: 'Home',
@@ -457,9 +465,9 @@ const en: typeof sv = {
   },
 }
 
-export const messages = { sv, en }
-
 export type Messages = typeof sv
+
+export const messages: Record<Locale, Messages> = { sv, en, de, da, nl }
 
 export function useMessages(): Messages {
   return messages[useLocale()]
