@@ -1,5 +1,5 @@
 import type { WaterImage } from '../data/waters'
-import { getImageCredit } from '../data/imageCredits'
+import { useCredit } from '../i18n/content'
 import ImageCredit from './ImageCredit'
 
 interface PageHeaderProps {
@@ -17,7 +17,7 @@ export default function PageHeader({
   gradient,
   image,
 }: PageHeaderProps) {
-  const credit = image ? getImageCredit(image.creditId) : undefined
+  const credit = useCredit(image?.creditId)
 
   return (
     <header className="relative overflow-hidden border-b border-white/5">

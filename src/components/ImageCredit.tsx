@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ImageCreditData } from '../data/imageCredits'
+import { useMessages } from '../i18n/messages'
 
 type ImageCreditProps = Pick<
   ImageCreditData,
@@ -13,6 +14,7 @@ export default function ImageCredit({
   license,
   licenseUrl,
 }: ImageCreditProps) {
+  const messages = useMessages()
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const tooltipId = useId()
@@ -38,7 +40,7 @@ export default function ImageCredit({
     <div ref={rootRef} className="group/credit absolute right-3 bottom-3 z-10">
       <button
         type="button"
-        aria-label={`Bildkredit: Foto av ${author}`}
+        aria-label={messages.credits.photoBy(author)}
         aria-expanded={open}
         aria-describedby={tooltipId}
         onClick={(event) => {
@@ -59,7 +61,7 @@ export default function ImageCredit({
             : 'pointer-events-none invisible opacity-0'
         } md:group-hover/credit:pointer-events-auto md:group-hover/credit:visible md:group-hover/credit:opacity-100 md:group-focus-within/credit:pointer-events-auto md:group-focus-within/credit:visible md:group-focus-within/credit:opacity-100`}
       >
-        Foto: {author} /{' '}
+        {messages.credits.photoLabel}: {author} /{' '}
         <a
           href={sourceUrl}
           target="_blank"

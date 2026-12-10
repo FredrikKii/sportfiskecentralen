@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import { LocaleLink } from './LocaleLink'
+import { toSwedishPath } from '../i18n/locale'
+import { useMessages } from '../i18n/messages'
 import { getCookieConsent, setCookieConsent } from '../utils/cookieConsent'
 import { initGA, trackPageView } from '../utils/analytics'
 
@@ -14,7 +17,8 @@ function CookieIcon() {
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false)
   const location = useLocation()
-  const isPrivacyPage = location.pathname === '/integritet'
+  const messages = useMessages()
+  const isPrivacyPage = toSwedishPath(location.pathname) === '/integritet'
 
   useEffect(() => {
     setVisible(getCookieConsent() === null)
@@ -39,7 +43,7 @@ export default function CookieBanner() {
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-charcoal-light/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 sm:flex-row sm:px-6 lg:px-8">
           <p className="text-center text-sm text-cream/70 sm:text-left">
-            Cookies och analys – välj nedan när du läst integritetspolicyn.
+            {messages.cookies.privacyBar}
           </p>
           <div className="flex shrink-0 gap-2">
             <button
@@ -47,14 +51,14 @@ export default function CookieBanner() {
               onClick={reject}
               className="rounded-sm border border-cream/20 px-4 py-2 text-sm font-semibold text-cream transition-colors hover:border-sand/40 hover:bg-white/5"
             >
-              Avvisa
+              {messages.cookies.reject}
             </button>
             <button
               type="button"
               onClick={accept}
               className="rounded-sm bg-forest px-4 py-2 text-sm font-semibold text-cream transition-colors hover:bg-forest-light"
             >
-              Acceptera cookies
+              {messages.cookies.accept}
             </button>
           </div>
         </div>
@@ -93,27 +97,26 @@ export default function CookieBanner() {
               </div>
               <div>
                 <p className="text-xs font-semibold tracking-[0.2em] text-sand uppercase">
-                  🐟 Bjud oss på lite fiskmat
+                  {messages.cookies.eyebrow}
                 </p>
                 <h2 id="cookie-banner-title" className="mt-1 font-serif text-2xl leading-tight text-cream">
-                  Hjälp oss förbättra sidan
+                  {messages.cookies.title}
                 </h2>
               </div>
             </div>
 
             <p id="cookie-banner-description" className="text-sm leading-relaxed text-cream/70">
-              Vi använder cookies för att se vilka guider och vatten som är mest populära – så vi kan
-              lägga mer tid där det behövs. Inga konstigheter, bara bättre fiskeinfo.
+              {messages.cookies.text}
             </p>
 
             <p className="mt-3 text-sm text-cream/50">
-              Nyfiken på detaljerna?{' '}
-              <Link
+              {messages.cookies.details}{' '}
+              <LocaleLink
                 to="/integritet"
                 className="text-sand underline decoration-sand/40 underline-offset-2 transition-colors hover:text-cream"
               >
-                Så hanterar vi dina uppgifter
-              </Link>
+                {messages.cookies.detailsLink}
+              </LocaleLink>
               .
             </p>
 
@@ -123,7 +126,7 @@ export default function CookieBanner() {
                 onClick={accept}
                 className="w-full rounded-sm bg-forest px-6 py-3.5 text-sm font-semibold tracking-wide text-cream uppercase transition-all hover:bg-forest-light hover:shadow-lg hover:shadow-forest/30"
               >
-                Acceptera cookies
+                {messages.cookies.accept}
               </button>
 
               <button
@@ -131,7 +134,7 @@ export default function CookieBanner() {
                 onClick={reject}
                 className="w-full py-2 text-sm text-cream/45 transition-colors hover:text-cream/70"
               >
-                Nej tack, bara nödvändiga
+                {messages.cookies.necessary}
               </button>
             </div>
           </div>

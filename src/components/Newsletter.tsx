@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { LocaleLink } from './LocaleLink'
+import { useMessages } from '../i18n/messages'
 import { getNewsletterEndpoint } from '../config/newsletter'
 
 function LoadingSpinner() {
@@ -21,6 +22,8 @@ function LoadingSpinner() {
 }
 
 function SuccessMessage() {
+  const messages = useMessages()
+
   return (
     <div
       className="animate-newsletter-success-in mt-8 rounded-sm border border-forest-light/50 bg-forest/30 px-6 py-8"
@@ -41,17 +44,15 @@ function SuccessMessage() {
             />
           </svg>
         </div>
-        <p className="font-serif text-2xl text-cream">Tack – du är anmäld!</p>
-        <p className="mt-2 text-sm leading-relaxed text-cream/70">
-          Vi hörs när nästa rapport publiceras. Rapporter och tips från vattnen i centrala Skåne,
-          direkt till din inkorg.
-        </p>
+        <p className="font-serif text-2xl text-cream">{messages.newsletter.thanksTitle}</p>
+        <p className="mt-2 text-sm leading-relaxed text-cream/70">{messages.newsletter.thanksText}</p>
       </div>
     </div>
   )
 }
 
 export default function Newsletter() {
+  const messages = useMessages()
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -65,7 +66,7 @@ export default function Newsletter() {
 
     const endpoint = getNewsletterEndpoint()
     if (!endpoint) {
-      setError('Nyhetsbrevet är inte konfigurerat än. Kontakta oss via kontakt sidan.')
+      setError(messages.newsletter.unconfigured)
       return
     }
 
@@ -81,7 +82,7 @@ export default function Newsletter() {
         },
         body: JSON.stringify({
           email: trimmedEmail,
-          _subject: 'Ny nyhetsbrevsprenumeration – Sportfiskecentralen',
+          _subject: messages.newsletter.subject,
         }),
       })
 
@@ -92,7 +93,7 @@ export default function Newsletter() {
       setSubmitted(true)
       setEmail('')
     } catch {
-      setError('Kunde inte spara din e-post just nu. Försök igen om en stund.')
+      setError(messages.newsletter.failed)
     } finally {
       setLoading(false)
     }
@@ -111,15 +112,12 @@ export default function Newsletter() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-sand uppercase">
-            Gemenskap
+            {messages.newsletter.label}
           </p>
           <h2 id="newsletter-heading" className="font-serif text-3xl text-cream sm:text-4xl">
-            Få fiskerapporter i din inkorg
+            {messages.newsletter.title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-cream/65">
-            Anmäl dig för lokala rapporter, säsongstips och guider – direkt till din inkorg, utan
-            krångel.
-          </p>
+          <p className="mt-4 text-base leading-relaxed text-cream/65">{messages.newsletter.text}</p>
 
           {submitted ? (
             <SuccessMessage />
@@ -127,14 +125,14 @@ export default function Newsletter() {
             <form onSubmit={handleSubmit} className="mt-8">
               <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <label htmlFor="newsletter-email" className="sr-only">
-                  E-postadress
+                  {messages.newsletter.email}
                 </label>
                 <input
                   id="newsletter-email"
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="din@epost.se"
+                  placeholder={messages.newsletter.placeholder}
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   disabled={loading}
@@ -148,10 +146,10 @@ export default function Newsletter() {
                   {loading ? (
                     <>
                       <LoadingSpinner />
-                      Sparar…
+                      {messages.newsletter.saving}
                     </>
                   ) : (
-                    'Anmäl dig'
+                    messages.newsletter.submit
                   )}
                 </button>
               </div>
@@ -163,13 +161,13 @@ export default function Newsletter() {
               )}
 
               <p className="mt-4 text-xs leading-relaxed text-cream/40">
-                Vi sparar din e-post för att kunna skicka uppdateringar. Läs mer i vår{' '}
-                <Link
+                {messages.newsletter.privacy}{' '}
+                <LocaleLink
                   to="/integritet"
                   className="text-sand underline decoration-sand/40 underline-offset-2 transition-colors hover:text-cream"
                 >
-                  integritetspolicy
-                </Link>
+                  {messages.newsletter.privacyLink}
+                </LocaleLink>
                 .
               </p>
             </form>

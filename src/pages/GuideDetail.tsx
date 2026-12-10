@@ -2,28 +2,26 @@ import { useParams } from 'react-router-dom'
 import BackLink from '../components/BackLink'
 import PageHeader from '../components/PageHeader'
 import GuideCard from '../components/GuideCard'
-import { guides } from '../data/guides'
+import { useGuides } from '../i18n/content'
+import { useMessages } from '../i18n/messages'
 import type { GuideSection } from '../data/guides'
 import { getById } from '../utils/helpers'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
 
 function GuideSectionContent({ section }: { section: GuideSection }) {
+  const messages = useMessages()
+
   return (
     <section>
       <h2 className="mb-4 font-serif text-2xl text-cream">{section.heading}</h2>
 
-      {section.body && (
-        <p className="mb-4 text-base leading-relaxed text-cream/75">{section.body}</p>
-      )}
+      {section.body && <p className="mb-4 text-base leading-relaxed text-cream/75">{section.body}</p>}
 
       {section.items && (
         <ul className="space-y-2">
           {section.items.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-3 text-base leading-relaxed text-cream/75"
-            >
+            <li key={item} className="flex items-start gap-3 text-base leading-relaxed text-cream/75">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" aria-hidden="true" />
               {item}
             </li>
@@ -36,9 +34,11 @@ function GuideSectionContent({ section }: { section: GuideSection }) {
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-white/5 bg-charcoal-light">
-                <th className="px-4 py-3 font-semibold tracking-wide text-sand uppercase">Månad</th>
                 <th className="px-4 py-3 font-semibold tracking-wide text-sand uppercase">
-                  Bästa fiske
+                  {messages.guides.month}
+                </th>
+                <th className="px-4 py-3 font-semibold tracking-wide text-sand uppercase">
+                  {messages.guides.best}
                 </th>
               </tr>
             </thead>
@@ -59,28 +59,26 @@ function GuideSectionContent({ section }: { section: GuideSection }) {
 
 export default function GuideDetail() {
   const { id } = useParams<{ id: string }>()
+  const messages = useMessages()
+  const guides = useGuides()
   const guide = id ? getById(guides, id) : undefined
 
   usePageMeta({
-    title: guide?.title ?? 'Guide',
+    title: guide?.title ?? messages.guides.fallbackTitle,
     description: guide?.description,
     path: id ? `/guider/${id}` : undefined,
   })
 
   if (!guide) return <NotFound />
 
-  const relatedGuides = guides.filter((g) => g.id !== guide.id).slice(0, 2)
+  const relatedGuides = guides.filter((item) => item.id !== guide.id).slice(0, 2)
 
   return (
     <>
-      <PageHeader
-        label={guide.category}
-        title={guide.title}
-        description={guide.description}
-      />
+      <PageHeader label={guide.category} title={guide.title} description={guide.description} />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <BackLink to="/guider" label="Alla guider" />
+        <BackLink to="/guider" label={messages.guides.back} />
 
         <div className="mx-auto max-w-3xl">
           <article className="space-y-10">
@@ -93,7 +91,7 @@ export default function GuideDetail() {
         {relatedGuides.length > 0 && (
           <section className="mt-20" aria-labelledby="related-guides">
             <h2 id="related-guides" className="mb-8 font-serif text-2xl text-cream">
-              Fler guider
+              {messages.guides.more}
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
               {relatedGuides.map((related) => (

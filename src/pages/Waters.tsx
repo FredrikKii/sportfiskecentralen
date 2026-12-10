@@ -1,26 +1,35 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import PageHeader from '../components/PageHeader'
 import SearchInput from '../components/SearchInput'
 import FilterChips from '../components/FilterChips'
 import EmptyState from '../components/EmptyState'
 import WaterCard from '../components/WaterCard'
-import { waters } from '../data/waters'
+import { useWaters } from '../i18n/content'
+import { useLocale } from '../i18n/LocaleProvider'
+import { useMessages } from '../i18n/messages'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { matchesSearch, uniqueSorted } from '../utils/filter'
 
 export default function Waters() {
+  const messages = useMessages()
+  const locale = useLocale()
+  const waters = useWaters()
   usePageMeta({
-    title: 'Fiskevatten',
-    description:
-      'Utforska guider till Ringsjöarna, Dagstorpssjön och andra fiskevatten i Höörtrakten och omnejd.',
+    title: messages.waters.title,
+    description: messages.waters.description,
     path: '/fiskevatten',
   })
   const [query, setQuery] = useState('')
   const [speciesFilter, setSpeciesFilter] = useState<string | null>(null)
 
+  useEffect(() => {
+    setQuery('')
+    setSpeciesFilter(null)
+  }, [locale])
+
   const speciesOptions = useMemo(
     () => uniqueSorted(waters.flatMap((water) => water.species)),
-    [],
+    [waters],
   )
 
   const filteredWaters = useMemo(() => {
@@ -35,7 +44,7 @@ export default function Waters() {
       )
       return matchesSpecies && matchesQuery
     })
-  }, [query, speciesFilter])
+  }, [query, speciesFilter, waters])
 
   function resetFilters() {
     setQuery('')
@@ -45,9 +54,9 @@ export default function Waters() {
   return (
     <>
       <PageHeader
-        label="Fiskevatten"
-        title="Lokala vatten i centrala Skåne"
-        description="Utforska guider till Ringsjöarna, Dagstorpssjön och andra fiskevatten i Höörtrakten och omnejd."
+        label={messages.waters.title}
+        title={messages.waters.pageTitle}
+        description={messages.waters.description}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -56,10 +65,10 @@ export default function Waters() {
             id="waters-search"
             value={query}
             onChange={setQuery}
-            placeholder="Sök vatten, arter eller region..."
+            placeholder={messages.waters.search}
           />
           <FilterChips
-            label="Filtrera på art"
+            label={messages.waters.filter}
             options={speciesOptions}
             active={speciesFilter}
             onChange={setSpeciesFilter}
@@ -69,7 +78,7 @@ export default function Waters() {
         {filteredWaters.length > 0 ? (
           <>
             <p className="mb-6 text-sm text-cream/40">
-              Visar {filteredWaters.length} av {waters.length} vatten
+              {messages.waters.showing(filteredWaters.length, waters.length)}
             </p>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredWaters.map((water) => (
@@ -79,8 +88,8 @@ export default function Waters() {
           </>
         ) : (
           <EmptyState
-            title="Inga vatten matchar ditt filter"
-            description="Prova att ändra sökord eller välj en annan art för att se fler fiskevatten."
+            title={messages.waters.emptyTitle}
+            description={messages.waters.emptyText}
             onReset={resetFilters}
           />
         )}

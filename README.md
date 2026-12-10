@@ -4,6 +4,8 @@ Guider, fiskerapporter och lokala vatten för sportfiskare i centrala Skåne.
 
 Vite, React, and TypeScript site. The source is imported from [FredrikKii/sportfiskecentralen](https://github.com/FredrikKii/sportfiskecentralen) (`main`).
 
+The site is in Swedish by default. English is available under `/en` (for example `/en/reports`). The SV / EN control in the header switches language and stays on the same page. A choice of English is remembered, so a later visit to the home page opens the English home. Shared Swedish links stay Swedish.
+
 ## Run locally
 
 ```bash

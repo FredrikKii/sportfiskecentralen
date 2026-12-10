@@ -1,10 +1,15 @@
 import { useState, type FormEvent } from 'react'
 import { waters } from '../data/waters'
 import { getReportEndpoint } from '../config/reportForm'
-
-const speciesOptions = ['Abborre', 'Gädda', 'Gös', 'Regnbåge', 'Bäcköring', 'Öring', 'Mört', 'Braxen']
+import { useWaters } from '../i18n/content'
+import { reportSpeciesValues, translateTerm } from '../i18n/glossary'
+import { useLocale } from '../i18n/LocaleProvider'
+import { useMessages } from '../i18n/messages'
 
 export default function ReportForm() {
+  const messages = useMessages()
+  const locale = useLocale()
+  const localizedWaters = useWaters()
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -22,7 +27,7 @@ export default function ReportForm() {
 
     const endpoint = getReportEndpoint()
     if (!endpoint) {
-      setError('Rapportformuläret är inte konfigurerat än. Maila oss på rapporter@sportfiskecentralen.se.')
+      setError(messages.form.unconfigured)
       return
     }
 
@@ -43,7 +48,7 @@ export default function ReportForm() {
           species: form.species,
           title: form.title.trim(),
           message: form.message.trim(),
-          _subject: `Fiskerapport: ${form.title.trim()} – ${form.location}`,
+          _subject: messages.form.subject(form.title.trim(), form.location),
         }),
       })
 
@@ -54,7 +59,7 @@ export default function ReportForm() {
       setSubmitted(true)
       setForm({ name: '', email: '', location: '', species: '', title: '', message: '' })
     } catch {
-      setError('Kunde inte skicka rapporten just nu. Försök igen eller maila rapporter@sportfiskecentralen.se.')
+      setError(messages.form.failed)
     } finally {
       setLoading(false)
     }
@@ -70,17 +75,16 @@ export default function ReportForm() {
         className="rounded-sm border border-forest-light/50 bg-forest/20 p-8 text-center"
         role="status"
       >
-        <p className="font-serif text-xl text-cream">Tack för din rapport!</p>
+        <p className="font-serif text-xl text-cream">{messages.form.thanksTitle}</p>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-cream/65">
-          Vi granskar alla inkomna rapporter och publicerar utvalda bidrag under säsongen. Håll utkik
-          på Rapportsidan.
+          {messages.form.thanksText}
         </p>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
           className="mt-6 text-sm font-semibold tracking-wide text-sand uppercase transition-colors hover:text-cream"
         >
-          Skicka en till rapport
+          {messages.form.another}
         </button>
       </div>
     )
@@ -91,7 +95,7 @@ export default function ReportForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="report-name" className="mb-2 block text-xs font-semibold tracking-wide text-sand uppercase">
-            Namn
+            {messages.form.name}
           </label>
           <input
             id="report-name"
@@ -102,12 +106,12 @@ export default function ReportForm() {
             value={form.name}
             onChange={(event) => updateField('name', event.target.value)}
             className="w-full rounded-sm border border-white/10 bg-charcoal px-4 py-3 text-sm text-cream placeholder:text-cream/30 focus:border-sand/40 focus:outline-none disabled:opacity-60"
-            placeholder="Ditt namn"
+            placeholder={messages.form.namePlaceholder}
           />
         </div>
         <div>
           <label htmlFor="report-email" className="mb-2 block text-xs font-semibold tracking-wide text-sand uppercase">
-            E-post
+            {messages.form.email}
           </label>
           <input
             id="report-email"
@@ -119,7 +123,7 @@ export default function ReportForm() {
             value={form.email}
             onChange={(event) => updateField('email', event.target.value)}
             className="w-full rounded-sm border border-white/10 bg-charcoal px-4 py-3 text-sm text-cream placeholder:text-cream/30 focus:border-sand/40 focus:outline-none disabled:opacity-60"
-            placeholder="din@epost.se"
+            placeholder={messages.form.emailPlaceholder}
           />
         </div>
       </div>
@@ -127,7 +131,7 @@ export default function ReportForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="report-location" className="mb-2 block text-xs font-semibold tracking-wide text-sand uppercase">
-            Plats
+            {messages.form.place}
           </label>
           <select
             id="report-location"
@@ -138,18 +142,18 @@ export default function ReportForm() {
             onChange={(event) => updateField('location', event.target.value)}
             className="w-full rounded-sm border border-white/10 bg-charcoal px-4 py-3 text-sm text-cream focus:border-sand/40 focus:outline-none disabled:opacity-60"
           >
-            <option value="">Välj fiskevatten</option>
+            <option value="">{messages.form.chooseWater}</option>
             {waters.map((water) => (
               <option key={water.id} value={water.name}>
-                {water.name}
+                {localizedWaters.find((item) => item.id === water.id)?.name ?? water.name}
               </option>
             ))}
-            <option value="Annat">Annat vatten</option>
+            <option value="Annat">{messages.form.otherWater}</option>
           </select>
         </div>
         <div>
           <label htmlFor="report-species" className="mb-2 block text-xs font-semibold tracking-wide text-sand uppercase">
-            Art
+            {messages.form.species}
           </label>
           <select
             id="report-species"
@@ -160,10 +164,10 @@ export default function ReportForm() {
             onChange={(event) => updateField('species', event.target.value)}
             className="w-full rounded-sm border border-white/10 bg-charcoal px-4 py-3 text-sm text-cream focus:border-sand/40 focus:outline-none disabled:opacity-60"
           >
-            <option value="">Välj art</option>
-            {speciesOptions.map((species) => (
+            <option value="">{messages.form.chooseSpecies}</option>
+            {reportSpeciesValues.map((species) => (
               <option key={species} value={species}>
-                {species}
+                {translateTerm(species, locale)}
               </option>
             ))}
           </select>
@@ -172,7 +176,7 @@ export default function ReportForm() {
 
       <div>
         <label htmlFor="report-title" className="mb-2 block text-xs font-semibold tracking-wide text-sand uppercase">
-          Rubrik
+          {messages.form.heading}
         </label>
         <input
           id="report-title"
@@ -183,13 +187,13 @@ export default function ReportForm() {
           value={form.title}
           onChange={(event) => updateField('title', event.target.value)}
           className="w-full rounded-sm border border-white/10 bg-charcoal px-4 py-3 text-sm text-cream placeholder:text-cream/30 focus:border-sand/40 focus:outline-none disabled:opacity-60"
-          placeholder="T.ex. Abborren aktiv i morgonsolen"
+          placeholder={messages.form.headingPlaceholder}
         />
       </div>
 
       <div>
         <label htmlFor="report-message" className="mb-2 block text-xs font-semibold tracking-wide text-sand uppercase">
-          Din rapport
+          {messages.form.report}
         </label>
         <textarea
           id="report-message"
@@ -200,7 +204,7 @@ export default function ReportForm() {
           value={form.message}
           onChange={(event) => updateField('message', event.target.value)}
           className="w-full resize-y rounded-sm border border-white/10 bg-charcoal px-4 py-3 text-sm text-cream placeholder:text-cream/30 focus:border-sand/40 focus:outline-none disabled:opacity-60"
-          placeholder="Beskriv fisket, väder, beten och vad som fungerade..."
+          placeholder={messages.form.reportPlaceholder}
         />
       </div>
 
@@ -215,7 +219,7 @@ export default function ReportForm() {
         disabled={loading}
         className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-forest px-8 py-3.5 text-sm font-semibold tracking-wide text-cream uppercase transition-colors hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
-        {loading ? 'Skickar…' : 'Skicka rapport'}
+        {loading ? messages.form.sending : messages.form.submit}
       </button>
     </form>
   )

@@ -1,19 +1,23 @@
-import { Link, useParams } from 'react-router-dom'
 import BackLink from '../components/BackLink'
 import PageHeader from '../components/PageHeader'
 import WaterCard from '../components/WaterCard'
-import { waters } from '../data/waters'
-import { reports } from '../data/reports'
+import { LocaleLink } from '../components/LocaleLink'
+import { useReports, useWaters } from '../i18n/content'
+import { useMessages } from '../i18n/messages'
 import { getById } from '../utils/helpers'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
+import { useParams } from 'react-router-dom'
 
 export default function WaterDetail() {
   const { id } = useParams<{ id: string }>()
+  const messages = useMessages()
+  const waters = useWaters()
+  const reports = useReports()
   const water = id ? getById(waters, id) : undefined
 
   usePageMeta({
-    title: water?.name ?? 'Fiskevatten',
+    title: water?.name ?? messages.waters.title,
     description: water?.description,
     image: water?.image?.src,
     path: id ? `/fiskevatten/${id}` : undefined,
@@ -21,12 +25,13 @@ export default function WaterDetail() {
 
   if (!water) return <NotFound />
 
-  const relatedWaters = waters.filter((w) => w.id !== water.id).slice(0, 2)
+  const relatedWaters = waters.filter((item) => item.id !== water.id).slice(0, 2)
+  const waterReports = reports.filter((report) => report.waterId === water.id)
 
   return (
     <>
       <PageHeader
-        label="Fiskevatten"
+        label={messages.waters.title}
         title={water.name}
         description={water.description}
         gradient={water.gradient}
@@ -34,7 +39,7 @@ export default function WaterDetail() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <BackLink to="/fiskevatten" label="Alla fiskevatten" />
+        <BackLink to="/fiskevatten" label={messages.waters.back} />
 
         <div className="grid gap-12 lg:grid-cols-3">
           <article className="lg:col-span-2">
@@ -49,38 +54,38 @@ export default function WaterDetail() {
 
           <aside className="space-y-6">
             <div className="rounded-sm border border-white/5 bg-charcoal-light p-6">
-              <h2 className="mb-4 font-serif text-xl text-cream">Snabbfakta</h2>
+              <h2 className="mb-4 font-serif text-xl text-cream">{messages.waters.facts}</h2>
               <dl className="space-y-4 text-sm">
                 <div>
-                  <dt className="font-semibold tracking-wide text-sand uppercase">Region</dt>
+                  <dt className="font-semibold tracking-wide text-sand uppercase">{messages.waters.region}</dt>
                   <dd className="mt-1 text-cream/70">{water.region}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold tracking-wide text-sand uppercase">Bästa säsong</dt>
+                  <dt className="font-semibold tracking-wide text-sand uppercase">{messages.waters.season}</dt>
                   <dd className="mt-1 text-cream/70">{water.bestSeason}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold tracking-wide text-sand uppercase">Tillgång</dt>
+                  <dt className="font-semibold tracking-wide text-sand uppercase">{messages.waters.access}</dt>
                   <dd className="mt-1 text-cream/70">{water.access}</dd>
                 </div>
                 {water.fishingPermitUrl && (
                   <div>
-                    <dt className="font-semibold tracking-wide text-sand uppercase">Fiskekort</dt>
+                    <dt className="font-semibold tracking-wide text-sand uppercase">{messages.waters.permit}</dt>
                     <dd className="mt-1 text-cream/70">
-                      Fiskekort krävs.{' '}
+                      {messages.waters.permitRequired}{' '}
                       <a
                         href={water.fishingPermitUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-sand underline decoration-sand/40 underline-offset-2 transition-colors hover:text-cream"
                       >
-                        {water.fishingPermitLabel ?? 'Köp via iFiske'}
+                        {water.fishingPermitLabel ?? messages.waters.permitDefault}
                       </a>
                     </dd>
                   </div>
                 )}
                 <div>
-                  <dt className="font-semibold tracking-wide text-sand uppercase">Arter</dt>
+                  <dt className="font-semibold tracking-wide text-sand uppercase">{messages.waters.species}</dt>
                   <dd className="mt-2 flex flex-wrap gap-2">
                     {water.species.map((species) => (
                       <span
@@ -93,7 +98,7 @@ export default function WaterDetail() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-semibold tracking-wide text-sand uppercase">Tekniker</dt>
+                  <dt className="font-semibold tracking-wide text-sand uppercase">{messages.waters.techniques}</dt>
                   <dd className="mt-2 flex flex-wrap gap-2">
                     {water.techniques.map((technique) => (
                       <span
@@ -108,37 +113,33 @@ export default function WaterDetail() {
               </dl>
             </div>
 
-            {reports.some((report) => report.waterId === water.id) && (
+            {waterReports.length > 0 && (
               <div className="rounded-sm border border-white/5 bg-charcoal-light p-6">
-                <h2 className="mb-4 font-serif text-xl text-cream">Rapporter från vattnet</h2>
+                <h2 className="mb-4 font-serif text-xl text-cream">{messages.waters.reports}</h2>
                 <ul className="space-y-3">
-                  {reports
-                    .filter((report) => report.waterId === water.id)
-                    .map((report) => (
-                      <li key={report.id}>
-                        <Link
-                          to={`/rapporter/${report.id}`}
-                          className="text-sm leading-relaxed text-sand underline decoration-sand/40 underline-offset-2 transition-colors hover:text-cream"
-                        >
-                          {report.title}
-                        </Link>
-                      </li>
-                    ))}
+                  {waterReports.map((report) => (
+                    <li key={report.id}>
+                      <LocaleLink
+                        to={`/rapporter/${report.id}`}
+                        className="text-sm leading-relaxed text-sand underline decoration-sand/40 underline-offset-2 transition-colors hover:text-cream"
+                      >
+                        {report.title}
+                      </LocaleLink>
+                    </li>
+                  ))}
                 </ul>
               </div>
             )}
 
             <div className="rounded-sm border border-forest/30 bg-forest/10 p-6">
-              <h2 className="mb-2 font-serif text-lg text-cream">Relaterade guider</h2>
-              <p className="mb-4 text-sm text-cream/60">
-                Läs mer om tekniker och arter i våra fiskeguider.
-              </p>
-              <Link
+              <h2 className="mb-2 font-serif text-lg text-cream">{messages.waters.relatedGuides}</h2>
+              <p className="mb-4 text-sm text-cream/60">{messages.waters.relatedGuidesText}</p>
+              <LocaleLink
                 to="/guider"
                 className="text-sm font-semibold tracking-wide text-sand uppercase transition-colors hover:text-cream"
               >
-                Utforska guider →
-              </Link>
+                {messages.waters.exploreGuides}
+              </LocaleLink>
             </div>
           </aside>
         </div>
@@ -146,7 +147,7 @@ export default function WaterDetail() {
         {relatedWaters.length > 0 && (
           <section className="mt-20" aria-labelledby="related-waters">
             <h2 id="related-waters" className="mb-8 font-serif text-2xl text-cream">
-              Fler vatten i regionen
+              {messages.waters.more}
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
               {relatedWaters.map((related) => (

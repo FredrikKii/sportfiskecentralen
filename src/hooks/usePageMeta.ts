@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { absoluteUrl, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_NAME } from '../config/site'
+import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_NAME } from '../config/site'
+import { localeFromPath, localizePath, ogLocale, toSwedishPath } from '../i18n/locale'
+import { messages } from '../i18n/messages'
 
 export interface PageMetaOptions {
   title: string
@@ -32,8 +34,10 @@ function removeMetaTag(attribute: 'name' | 'property', key: string) {
   document.querySelector(`meta[${attribute}="${key}"]`)?.remove()
 }
 
-function setCanonical(href: string | null) {
-  const selector = 'link[rel="canonical"]'
+function setLink(rel: string, href: string | null, hreflang?: string) {
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]:not([hreflang])`
   const existing = document.querySelector<HTMLLinkElement>(selector)
 
   if (!href) {
@@ -42,7 +46,8 @@ function setCanonical(href: string | null) {
   }
 
   const element = existing ?? document.createElement('link')
-  element.rel = 'canonical'
+  element.rel = rel
+  if (hreflang) element.hreflang = hreflang
   element.href = href
   if (!existing) document.head.appendChild(element)
 }
@@ -60,12 +65,16 @@ export function usePageMeta({
   ogType,
 }: PageMetaOptions) {
   const location = useLocation()
-  const pagePath = path ?? `${location.pathname}${location.search}`
-  const pageDescription = description ?? DEFAULT_DESCRIPTION
+  const locale = localeFromPath(location.pathname)
+  const copy = messages[locale]
+  const pagePath = path ? localizePath(path, locale) : `${location.pathname}${location.search}`
+  const pageDescription = description ?? copy.meta.defaultDescription
   const pageImage = image ?? DEFAULT_OG_IMAGE
-  const pageImageAlt = imageAlt ?? `${SITE_NAME} – sportfiske i centrala Skåne`
+  const pageImageAlt = imageAlt ?? copy.meta.defaultImageAlt
   const pageKeywords = keywords?.join(', ')
   const pageOgType = ogType ?? 'website'
+  const swedishPath = toSwedishPath(pagePath.split('?')[0])
+  const englishPath = localizePath(swedishPath, 'en')
 
   useEffect(() => {
     const fullTitle = `${title} – ${SITE_NAME}`
@@ -73,13 +82,17 @@ export function usePageMeta({
     const imageUrl = absoluteUrl(pageImage)
 
     document.title = fullTitle
+    document.documentElement.lang = locale === 'en' ? 'en' : 'sv'
     setMetaTag('name', 'description', pageDescription)
     if (pageKeywords) {
       setMetaTag('name', 'keywords', pageKeywords)
     } else {
       removeMetaTag('name', 'keywords')
     }
-    setCanonical(canonical ? absoluteUrl(pagePath) : null)
+    setLink('canonical', canonical === false ? null : absoluteUrl(pagePath.split('?')[0]))
+    setLink('alternate', absoluteUrl(swedishPath), 'sv')
+    setLink('alternate', absoluteUrl(englishPath), 'en')
+    setLink('alternate', absoluteUrl(swedishPath), 'x-default')
     setMetaTag('property', 'og:title', fullTitle)
     setMetaTag('property', 'og:description', pageDescription)
     setMetaTag('property', 'og:image', imageUrl)
@@ -93,7 +106,8 @@ export function usePageMeta({
     setMetaTag('property', 'og:url', pageUrl)
     setMetaTag('property', 'og:type', pageOgType)
     setMetaTag('property', 'og:site_name', SITE_NAME)
-    setMetaTag('property', 'og:locale', 'sv_SE')
+    setMetaTag('property', 'og:locale', ogLocale(locale))
+    setMetaTag('property', 'og:locale:alternate', ogLocale(locale === 'en' ? 'sv' : 'en'))
   }, [
     title,
     pageDescription,
@@ -105,5 +119,8 @@ export function usePageMeta({
     pagePath,
     canonical,
     pageOgType,
+    locale,
+    swedishPath,
+    englishPath,
   ])
 }

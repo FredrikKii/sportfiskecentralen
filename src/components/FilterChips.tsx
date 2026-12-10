@@ -1,3 +1,5 @@
+import { useMessages } from '../i18n/messages'
+
 interface FilterChipsProps {
   label: string
   options: string[]
@@ -6,6 +8,8 @@ interface FilterChipsProps {
 }
 
 export default function FilterChips({ label, options, active, onChange }: FilterChipsProps) {
+  const messages = useMessages()
+
   return (
     <div>
       <p className="mb-3 text-xs font-semibold tracking-[0.15em] text-sand-muted uppercase">
@@ -21,7 +25,7 @@ export default function FilterChips({ label, options, active, onChange }: Filter
               : 'border border-white/10 text-cream/60 hover:border-sand/30 hover:text-cream'
           }`}
         >
-          Alla
+          {messages.filters.all}
         </button>
         {options.map((option) => (
           <button

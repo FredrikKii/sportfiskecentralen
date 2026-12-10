@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { LocaleLink } from './LocaleLink'
 
 interface BackLinkProps {
   to: string
@@ -7,7 +7,7 @@ interface BackLinkProps {
 
 export default function BackLink({ to, label }: BackLinkProps) {
   return (
-    <Link
+    <LocaleLink
       to={to}
       className="mb-8 inline-flex items-center gap-2 text-sm font-medium tracking-wide text-sand uppercase transition-colors hover:text-cream"
     >
@@ -15,6 +15,6 @@ export default function BackLink({ to, label }: BackLinkProps) {
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
       </svg>
       {label}
-    </Link>
+    </LocaleLink>
   )
 }

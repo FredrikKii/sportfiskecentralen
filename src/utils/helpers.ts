@@ -1,5 +1,7 @@
-export function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString('sv-SE', {
+import type { Locale } from '../i18n/locale'
+
+export function formatDate(dateString: string, locale: Locale = 'sv'): string {
+  return new Date(dateString).toLocaleDateString(locale === 'en' ? 'en-GB' : 'sv-SE', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

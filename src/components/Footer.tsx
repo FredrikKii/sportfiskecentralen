@@ -1,17 +1,19 @@
-import { Link } from 'react-router-dom'
 import HeroBackground from './HeroBackground'
-
-const footerLinks = [
-  { to: '/', label: 'Hem' },
-  { to: '/fiskevatten', label: 'Fiskevatten' },
-  { to: '/rapporter', label: 'Rapporter' },
-  { to: '/guider', label: 'Guider' },
-  { to: '/kontakt', label: 'Kontakt' },
-  { to: '/credits', label: 'Bildkrediter' },
-  { to: '/integritet', label: 'Integritetspolicy' },
-]
+import { LocaleLink } from './LocaleLink'
+import { useMessages } from '../i18n/messages'
 
 export default function Footer() {
+  const messages = useMessages()
+  const footerLinks = [
+    { to: '/', label: messages.nav.home },
+    { to: '/fiskevatten', label: messages.nav.waters },
+    { to: '/rapporter', label: messages.nav.reports },
+    { to: '/guider', label: messages.nav.guides },
+    { to: '/kontakt', label: messages.nav.contact },
+    { to: '/credits', label: messages.footer.credits },
+    { to: '/integritet', label: messages.footer.privacy },
+  ]
+
   return (
     <footer className="relative overflow-hidden border-t border-white/5">
       <HeroBackground />
@@ -19,27 +21,23 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-2">
           <div>
             <p className="font-serif text-2xl text-cream">Sportfiskecentralen</p>
-            <p className="mt-3 text-sm leading-relaxed text-cream/50">
-              Fiske • Guider • Rapporter • Gemenskap
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-cream/40">
-              Sportfiskeguider och rapporter från centrala Skåne – Höör, Ringsjöarna och omnejd.
-            </p>
+            <p className="mt-3 text-sm leading-relaxed text-cream/50">{messages.footer.tagline}</p>
+            <p className="mt-4 text-sm leading-relaxed text-cream/40">{messages.footer.blurb}</p>
           </div>
 
-          <nav aria-label="Sidfotsnavigering">
+          <nav aria-label={messages.footer.navLabel}>
             <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-sand uppercase">
-              Navigering
+              {messages.footer.navTitle}
             </p>
             <ul className="space-y-2">
               {footerLinks.map((link) => (
                 <li key={link.to}>
-                  <Link
+                  <LocaleLink
                     to={link.to}
                     className="text-sm text-cream/60 transition-colors hover:text-cream"
                   >
                     {link.label}
-                  </Link>
+                  </LocaleLink>
                 </li>
               ))}
             </ul>
@@ -48,7 +46,7 @@ export default function Footer() {
 
         <div className="mt-12 border-t border-white/5 pt-8">
           <p className="text-center text-xs text-cream/30">
-            © {new Date().getFullYear()} Sportfiskecentralen. Oberoende sportfiskeplattform.
+            © {new Date().getFullYear()} Sportfiskecentralen. {messages.footer.copyright}
           </p>
         </div>
       </div>

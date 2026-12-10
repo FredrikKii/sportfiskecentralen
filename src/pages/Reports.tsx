@@ -1,25 +1,35 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import PageHeader from '../components/PageHeader'
 import SearchInput from '../components/SearchInput'
 import FilterChips from '../components/FilterChips'
 import EmptyState from '../components/EmptyState'
 import ReportCard from '../components/ReportCard'
-import { reports } from '../data/reports'
+import { useReports } from '../i18n/content'
+import { useLocale } from '../i18n/LocaleProvider'
+import { useMessages } from '../i18n/messages'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { matchesSearch, uniqueSorted } from '../utils/filter'
 
 export default function Reports() {
+  const messages = useMessages()
+  const locale = useLocale()
+  const reports = useReports()
   usePageMeta({
-    title: 'Rapporter',
-    description: 'Senaste fiskerapporterna från lokala vatten i Höör och Ringsjöbygden.',
+    title: messages.reports.title,
+    description: messages.reports.description,
     path: '/rapporter',
   })
   const [query, setQuery] = useState('')
   const [speciesFilter, setSpeciesFilter] = useState<string | null>(null)
 
+  useEffect(() => {
+    setQuery('')
+    setSpeciesFilter(null)
+  }, [locale])
+
   const speciesOptions = useMemo(
     () => uniqueSorted(reports.flatMap((report) => report.species)),
-    [],
+    [reports],
   )
 
   const filteredReports = useMemo(() => {
@@ -39,7 +49,7 @@ export default function Reports() {
         return matchesSpecies && matchesQuery
       })
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-  }, [query, speciesFilter])
+  }, [query, speciesFilter, reports])
 
   function resetFilters() {
     setQuery('')
@@ -49,9 +59,9 @@ export default function Reports() {
   return (
     <>
       <PageHeader
-        label="Rapporter"
-        title="Fiskerapporter från regionen"
-        description="Senaste observationerna från lokala vatten – uppdateras löpande under säsongen."
+        label={messages.reports.title}
+        title={messages.reports.pageTitle}
+        description={messages.reports.pageText}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -60,10 +70,10 @@ export default function Reports() {
             id="reports-search"
             value={query}
             onChange={setQuery}
-            placeholder="Sök rapport, plats eller art..."
+            placeholder={messages.reports.search}
           />
           <FilterChips
-            label="Filtrera på art"
+            label={messages.reports.filter}
             options={speciesOptions}
             active={speciesFilter}
             onChange={setSpeciesFilter}
@@ -73,7 +83,7 @@ export default function Reports() {
         {filteredReports.length > 0 ? (
           <>
             <p className="mb-6 text-sm text-cream/40">
-              Visar {filteredReports.length} av {reports.length} rapporter
+              {messages.reports.showing(filteredReports.length, reports.length)}
             </p>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredReports.map((report) => (
@@ -83,8 +93,8 @@ export default function Reports() {
           </>
         ) : (
           <EmptyState
-            title="Inga rapporter matchar ditt filter"
-            description="Prova att ändra sökord eller välj en annan art för att se fler rapporter."
+            title={messages.reports.emptyTitle}
+            description={messages.reports.emptyText}
             onReset={resetFilters}
           />
         )}

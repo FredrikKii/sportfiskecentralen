@@ -1,7 +1,10 @@
-import { Link } from 'react-router-dom'
 import HeroBackground from './HeroBackground'
+import { LocaleLink } from './LocaleLink'
+import { useMessages } from '../i18n/messages'
 
 export default function Hero() {
+  const messages = useMessages()
+
   return (
     <section
       className="relative flex min-h-[90vh] items-center overflow-hidden pt-20"
@@ -11,30 +14,30 @@ export default function Hero() {
 
       <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <p className="mb-4 text-sm font-semibold tracking-[0.2em] text-sand uppercase">
-          Centrala Skåne
+          {messages.home.eyebrow}
         </p>
         <h1
           id="hero-heading"
           className="max-w-3xl font-serif text-5xl leading-[1.1] text-cream sm:text-6xl lg:text-7xl"
         >
-          Sportfisket mitt i Skåne
+          {messages.home.title}
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/75 sm:text-xl">
-          Guider, fiskerapporter och lokala vatten för dig som jagar abborre, gädda, gös och regnbåge.
+          {messages.home.heroText}
         </p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <Link
+          <LocaleLink
             to="/fiskevatten"
             className="inline-flex items-center justify-center rounded-sm bg-forest px-8 py-3.5 text-sm font-semibold tracking-wide text-cream uppercase transition-all hover:bg-forest-light hover:shadow-lg hover:shadow-forest/20"
           >
-            Utforska fiskevatten
-          </Link>
-          <Link
+            {messages.home.exploreWaters}
+          </LocaleLink>
+          <LocaleLink
             to="/rapporter"
             className="inline-flex items-center justify-center rounded-sm border border-cream/20 px-8 py-3.5 text-sm font-semibold tracking-wide text-cream uppercase transition-all hover:border-sand/40 hover:bg-white/5"
           >
-            Läs senaste rapporterna
-          </Link>
+            {messages.home.latestReports}
+          </LocaleLink>
         </div>
       </div>
     </section>

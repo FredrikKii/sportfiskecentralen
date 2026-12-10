@@ -1,20 +1,23 @@
 import PageHeader from '../components/PageHeader'
-import { imageCredits } from '../data/imageCredits'
+import { useCredits } from '../i18n/content'
+import { useMessages } from '../i18n/messages'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function Credits() {
+  const messages = useMessages()
+  const imageCredits = useCredits()
   usePageMeta({
-    title: 'Bildkrediter',
-    description: 'Fotografier och licenser för bilder som används på Sportfiskecentralen.',
+    title: messages.credits.title,
+    description: messages.credits.description,
     path: '/credits',
   })
 
   return (
     <>
       <PageHeader
-        label="Bildkrediter"
-        title="Bildkrediter"
-        description="Fotografier och licenser för bilder som används på Sportfiskecentralen."
+        label={messages.credits.title}
+        title={messages.credits.title}
+        description={messages.credits.description}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -27,7 +30,9 @@ export default function Credits() {
               <h2 className="font-serif text-xl text-cream">{credit.title}</h2>
               <dl className="mt-4 space-y-3 text-sm">
                 <div>
-                  <dt className="font-semibold tracking-wide text-sand uppercase">Fotograf</dt>
+                  <dt className="font-semibold tracking-wide text-sand uppercase">
+                    {messages.credits.photographer}
+                  </dt>
                   <dd className="mt-1 text-cream/70">
                     {credit.authorUrl ? (
                       <a
@@ -44,7 +49,9 @@ export default function Credits() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-semibold tracking-wide text-sand uppercase">Källa</dt>
+                  <dt className="font-semibold tracking-wide text-sand uppercase">
+                    {messages.credits.source}
+                  </dt>
                   <dd className="mt-1">
                     <a
                       href={credit.sourceUrl}
@@ -57,12 +64,15 @@ export default function Credits() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-semibold tracking-wide text-sand uppercase">Licens</dt>
+                  <dt className="font-semibold tracking-wide text-sand uppercase">
+                    {messages.credits.license}
+                  </dt>
                   <dd className="mt-1">
                     <a
                       href={credit.licenseUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(credit.licenseUrl.startsWith('http')
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
                       className="text-sand underline decoration-sand/40 underline-offset-2 transition-colors hover:text-cream"
                     >
                       {credit.license}

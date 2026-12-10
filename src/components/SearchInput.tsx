@@ -1,3 +1,5 @@
+import { useMessages } from '../i18n/messages'
+
 interface SearchInputProps {
   value: string
   onChange: (value: string) => void
@@ -8,13 +10,15 @@ interface SearchInputProps {
 export default function SearchInput({
   value,
   onChange,
-  placeholder = 'Sök...',
+  placeholder,
   id = 'search',
 }: SearchInputProps) {
+  const messages = useMessages()
+
   return (
     <div className="relative">
       <label htmlFor={id} className="sr-only">
-        Sök
+        {messages.search.label}
       </label>
       <svg
         className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-cream/30"
@@ -35,7 +39,7 @@ export default function SearchInput({
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
+        placeholder={placeholder ?? messages.search.placeholder}
         className="w-full rounded-sm border border-white/10 bg-charcoal-light py-3 pr-4 pl-11 text-sm text-cream placeholder:text-cream/30 transition-colors focus:border-sand/40 focus:outline-none"
       />
     </div>
