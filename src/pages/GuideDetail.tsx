@@ -64,9 +64,10 @@ export default function GuideDetail() {
   const guide = id ? getById(guides, id) : undefined
 
   usePageMeta({
-    title: guide?.title ?? messages.guides.fallbackTitle,
-    description: guide?.description,
-    path: id ? `/guider/${id}` : undefined,
+    title: guide?.title ?? messages.notFound.title,
+    description: guide?.description ?? messages.notFound.description,
+    path: guide ? `/guider/${guide.id}` : undefined,
+    index: Boolean(guide),
   })
 
   if (!guide) return <NotFound />

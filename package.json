@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "generate-sitemap": "tsx scripts/generate-sitemap.ts",
-    "build": "npm run generate-sitemap && tsc && vite build",
+    "test": "node --import tsx --test src/seo/seo.test.ts",
+    "build": "npm run generate-sitemap && tsc && vite build && tsx scripts/prerender-html.ts",
     "preview": "vite preview"
   },
   "devDependencies": {

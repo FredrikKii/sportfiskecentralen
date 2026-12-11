@@ -1,3 +1,4 @@
+import { waterSeo } from './waterSeo'
 import backocha from '../assets/backocha.png'
 import bosarpasjon from '../assets/Bosarpasjön.png'
 import dagstorpssjonSommar from '../assets/dagstorpssjon-sommar.png'
@@ -29,10 +30,9 @@ export interface Water {
 export const waters: Water[] = [
   {
     id: 'ringsjoarna',
-    name: 'Ringsjöarna',
+    name: waterSeo.ringsjoarna.name,
     species: ['Abborre', 'Gädda', 'Gös', 'Mört'],
-    description:
-      'Ett av de mest spännande fiskevattnen i mellersta Skåne – grunda vassvikar, öppet vatten och djupare partier för abborre, gös och gädda.',
+    description: waterSeo.ringsjoarna.description,
     gradient: 'from-forest-dark via-forest to-forest-light',
     image: {
       src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Blue_hour_at_the_Lake_(23151926910).jpg?width=1280',
@@ -55,10 +55,9 @@ export const waters: Water[] = [
   },
   {
     id: 'satoftasjon',
-    name: 'Sätoftasjön',
+    name: waterSeo.satoftasjon.name,
     species: ['Abborre', 'Gädda', 'Gös', 'Mört'],
-    description:
-      'Del av Ringsjösystemet med djup på upp mot 17 meter – särskilt intressant för gös, abborre och gädda.',
+    description: waterSeo.satoftasjon.description,
     gradient: 'from-forest via-forest-dark to-charcoal',
     image: {
       src: satoftasjon,
@@ -80,10 +79,9 @@ export const waters: Water[] = [
   },
   {
     id: 'dagstorpssjon',
-    name: 'Dagstorpssjön',
+    name: waterSeo.dagstorpssjon.name,
     species: ['Abborre', 'Gädda', 'Mört', "Björkna", "Sutare", "Braxen"],
-    description:
-      'Populärt fiskevatten nära Höör med bra tillgång från land. Abborren är aktiv i vasskanter och gäddor jagar också aktivt längs vasslinjen.',
+    description: waterSeo.dagstorpssjon.description,
     gradient: 'from-charcoal via-forest-dark to-forest',
     image: {
       src: dagstorpssjonSommar,
@@ -103,14 +101,13 @@ export const waters: Water[] = [
   },
   {
     id: 'tjornarpssjon',
-    name: 'Tjörnarpssjön',
+    name: waterSeo.tjornarpssjon.name,
     species: ['Abborre', 'Gädda', 'Gös'],
-    description:
-      'Mindre men givande sjö med tydlig struktur längs strandlinjen. Perfekt för kvällsfiske efter gädda och tidig vårfiske efter abborre.',
+    description: waterSeo.tjornarpssjon.description,
     gradient: 'from-forest via-forest-light to-sand-muted',
     image: {
       src: 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Tj%C3%B6rnarpasj%C3%B6n_2010.jpg',
-      alt: 'Tjörnarpasjön en sommardag',
+      alt: 'Tjörnarpssjön en sommardag',
       creditId: 'tjornarpssjon-hero',
       objectPosition: '50% 45%',
     },
@@ -127,10 +124,9 @@ export const waters: Water[] = [
   },
   {
     id: 'vaxsjon',
-    name: 'Vaxsjön',
+    name: waterSeo.vaxsjon.name,
     species: ['Abborre', 'Gädda', 'Braxen'],
-    description:
-      'Lugnt vatten med fina bottenstrukturer och vasszoner. Bra val för mete och lättare spinnfiske från bryggor och naturliga landningsplatser.',
+    description: waterSeo.vaxsjon.description,
     gradient: 'from-charcoal-light via-forest-dark to-forest-light',
     image: {
       src: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Vaxsj%C3%B6n%2C_Sk%C3%A5ne_2.jpg',
@@ -151,10 +147,9 @@ export const waters: Water[] = [
   },
   {
     id: 'bosarpasjon',
-    name: 'Bosarpasjön',
+    name: waterSeo.bosarpasjon.name,
     species: ['Abborre', 'Gädda', 'Gös', 'Braxen', 'Mört', 'Karp'],
-    description:
-      'Näringsrik källsjö sydost om Sösdala, känd för sitt karpfiske och varierade bestånd av både rovfisk och vitfisk i en lugn skånsk sjömiljö.',
+    description: waterSeo.bosarpasjon.description,
     gradient: 'from-sand-muted via-forest-dark to-forest',
     image: {
       src: bosarpasjon,
@@ -176,10 +171,9 @@ export const waters: Water[] = [
   },
   {
     id: 'lokala-avar',
-    name: 'Lokala åar och bäckar',
+    name: waterSeo['lokala-avar'].name,
     species: ['Abborre', 'Gädda', 'Öring'],
-    description:
-      'De mindre vattendragen runt Höör och Ringsjöbygden erbjuder stillsamt fiske med överraskande bra abborrbestånd – ofta bortglömda av de flesta.',
+    description: waterSeo['lokala-avar'].description,
     gradient: 'from-forest-dark via-charcoal to-forest',
     image: {
       src: backocha,

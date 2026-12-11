@@ -1,14 +1,14 @@
-import { useEffect } from 'react'
+import { useMemo } from 'react'
 import { useParams } from 'react-router-dom'
 import BackLink from '../components/BackLink'
 import GuideCard from '../components/GuideCard'
 import InlineText from '../components/InlineText'
 import PageHeader from '../components/PageHeader'
 import ReportCard from '../components/ReportCard'
-import { absoluteUrl, SITE_NAME } from '../config/site'
+import { absoluteUrl } from '../config/site'
 import { useCredit, useGuides, useReports } from '../i18n/content'
 import { useLocale } from '../i18n/LocaleProvider'
-import { localizePath, schemaLanguage } from '../i18n/locale'
+import { reportJsonLd } from '../seo/pages'
 import { useMessages } from '../i18n/messages'
 import type { Guide } from '../data/guides'
 import { reportImages } from '../data/reportImages'
@@ -92,9 +92,21 @@ export default function ReportDetail() {
   const report = id ? getById(reports, id) : undefined
   const hero = report?.hero
 
+  const jsonLd = useMemo(() => {
+    if (!report) return null
+    const images = [
+      ...(report.hero ? [report.hero] : []),
+      ...(report.blocks ?? []).filter(
+        (block): block is Extract<ReportBlock, { type: 'image' }> => block.type === 'image',
+      ),
+    ].map((image) => absoluteUrl(reportImages[image.imageKey]))
+    if (images.length === 0 && report.imageKey) images.push(absoluteUrl(reportImages[report.imageKey]))
+    return reportJsonLd(report, locale, images)
+  }, [report, locale])
+
   usePageMeta({
-    title: report?.seoTitle ?? report?.title ?? messages.reports.fallbackTitle,
-    description: report?.description ?? report?.excerpt,
+    title: report ? (report.seoTitle ?? report.title) : messages.notFound.title,
+    description: report ? (report.description ?? report.excerpt) : messages.notFound.description,
     image: hero
       ? reportImages[hero.imageKey]
       : report?.imageKey
@@ -104,55 +116,11 @@ export default function ReportDetail() {
     imageWidth: hero?.width,
     imageHeight: hero?.height,
     keywords: report?.keywords,
-    path: id ? `/rapporter/${id}` : undefined,
-    canonical: Boolean(report),
-    ogType: report?.blocks ? 'article' : undefined,
+    path: report ? `/rapporter/${report.id}` : undefined,
+    index: Boolean(report),
+    ogType: report ? 'article' : undefined,
+    jsonLd,
   })
-
-  useEffect(() => {
-    document.getElementById('report-jsonld')?.remove()
-    if (!report?.blocks) return
-
-    const images = [
-      ...(report.hero ? [report.hero] : []),
-      ...report.blocks.filter(
-        (block): block is Extract<ReportBlock, { type: 'image' }> => block.type === 'image',
-      ),
-    ].map((image) => absoluteUrl(reportImages[image.imageKey]))
-
-    const pageUrl = absoluteUrl(localizePath(`/rapporter/${report.id}`, locale))
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: report.title,
-      description: report.description ?? report.excerpt,
-      datePublished: report.date,
-      dateModified: report.date,
-      inLanguage: schemaLanguage(locale),
-      author: {
-        '@type': 'Person',
-        name: report.author,
-      },
-      image: images,
-      url: pageUrl,
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': pageUrl,
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-      },
-    }
-
-    const script = document.createElement('script')
-    script.id = 'report-jsonld'
-    script.type = 'application/ld+json'
-    script.text = JSON.stringify(data)
-    document.head.appendChild(script)
-
-    return () => script.remove()
-  }, [report, locale])
 
   if (!report) return <NotFound />
 

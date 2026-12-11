@@ -7,7 +7,7 @@ export default function NotFound() {
   usePageMeta({
     title: messages.notFound.title,
     description: messages.notFound.description,
-    canonical: false,
+    index: false,
   })
 
   return (

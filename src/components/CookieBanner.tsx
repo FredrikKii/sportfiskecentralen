@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { LocaleLink } from './LocaleLink'
-import { toSwedishPath } from '../i18n/locale'
+import { localeFromPath, toSwedishPath } from '../i18n/locale'
 import { useMessages } from '../i18n/messages'
 import { getCookieConsent, setCookieConsent } from '../utils/cookieConsent'
 import { initGA, trackPageView } from '../utils/analytics'
@@ -27,7 +27,7 @@ export default function CookieBanner() {
   function accept() {
     setCookieConsent('accepted')
     initGA()
-    trackPageView(`${location.pathname}${location.search}`)
+    trackPageView(`${location.pathname}${location.search}`, localeFromPath(location.pathname))
     setVisible(false)
   }
 

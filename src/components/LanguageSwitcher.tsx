@@ -55,11 +55,11 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
         </svg>
       </button>
 
-      {open && (
-        <ul
+      <ul
           id={listId}
           role="listbox"
           aria-label={messages.language.label}
+          hidden={!open}
           className="absolute right-0 z-50 mt-2 min-w-40 overflow-hidden rounded-sm border border-white/10 bg-charcoal py-1 shadow-xl shadow-black/40"
         >
           {LOCALES.map((code) => {
@@ -83,7 +83,6 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
             )
           })}
         </ul>
-      )}
     </div>
   )
 }

@@ -15,6 +15,8 @@ export interface PageMetaOptions {
   path?: string
   canonical?: boolean
   ogType?: string
+  index?: boolean
+  jsonLd?: Record<string, unknown> | null
 }
 
 function setMetaTag(attribute: 'name' | 'property', key: string, content: string) {
@@ -63,6 +65,8 @@ export function usePageMeta({
   path,
   canonical,
   ogType,
+  index = true,
+  jsonLd,
 }: PageMetaOptions) {
   const location = useLocation()
   const locale = localeFromPath(location.pathname)
@@ -76,9 +80,12 @@ export function usePageMeta({
   const swedishPath = toSwedishPath(pagePath.split('?')[0])
   const localizedPaths = LOCALES.map((code) => localizePath(swedishPath, code)).join('|')
 
+  const jsonLdText = jsonLd ? JSON.stringify(jsonLd) : ''
+
   useEffect(() => {
     const fullTitle = `${title} – ${SITE_NAME}`
-    const pageUrl = `${window.location.origin}${pagePath}`
+    const canonicalPath = pagePath.split('?')[0]
+    const canonicalUrl = absoluteUrl(canonicalPath)
     const imageUrl = absoluteUrl(pageImage)
 
     document.title = fullTitle
@@ -89,23 +96,26 @@ export function usePageMeta({
     } else {
       removeMetaTag('name', 'keywords')
     }
-    setLink('canonical', canonical === false ? null : absoluteUrl(pagePath.split('?')[0]))
-    const alternateLangs = new Set<string>([...LOCALES, 'x-default'])
-    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => {
-      const lang = node.getAttribute('hreflang')
-      if (lang && !alternateLangs.has(lang)) node.remove()
-    })
-    for (const code of LOCALES) {
-      setLink('alternate', absoluteUrl(localizePath(swedishPath, code)), code)
+    if (index) {
+      removeMetaTag('name', 'robots')
+    } else {
+      setMetaTag('name', 'robots', 'noindex, follow')
     }
-    setLink('alternate', absoluteUrl(swedishPath), 'x-default')
+    setLink('canonical', index && canonical !== false ? canonicalUrl : null)
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove())
     document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((node) => node.remove())
-    for (const code of LOCALES) {
-      if (code === locale) continue
-      const element = document.createElement('meta')
-      element.setAttribute('property', 'og:locale:alternate')
-      element.content = ogLocale(code)
-      document.head.appendChild(element)
+    if (index) {
+      for (const code of LOCALES) {
+        setLink('alternate', absoluteUrl(localizePath(swedishPath, code)), code)
+      }
+      setLink('alternate', absoluteUrl(swedishPath), 'x-default')
+      for (const code of LOCALES) {
+        if (code === locale) continue
+        const element = document.createElement('meta')
+        element.setAttribute('property', 'og:locale:alternate')
+        element.content = ogLocale(code)
+        document.head.appendChild(element)
+      }
     }
     setMetaTag('property', 'og:title', fullTitle)
     setMetaTag('property', 'og:description', pageDescription)
@@ -117,10 +127,23 @@ export function usePageMeta({
     setMetaTag('name', 'twitter:title', fullTitle)
     setMetaTag('name', 'twitter:description', pageDescription)
     setMetaTag('name', 'twitter:image', imageUrl)
-    setMetaTag('property', 'og:url', pageUrl)
+    setMetaTag('property', 'og:url', canonicalUrl)
     setMetaTag('property', 'og:type', pageOgType)
     setMetaTag('property', 'og:site_name', SITE_NAME)
     setMetaTag('property', 'og:locale', ogLocale(locale))
+
+    const existingJsonLd = document.getElementById('seo-jsonld')
+    if (!index || !jsonLdText) {
+      existingJsonLd?.remove()
+    } else if (existingJsonLd) {
+      existingJsonLd.textContent = jsonLdText
+    } else {
+      const script = document.createElement('script')
+      script.id = 'seo-jsonld'
+      script.type = 'application/ld+json'
+      script.text = jsonLdText
+      document.head.appendChild(script)
+    }
   }, [
     title,
     pageDescription,
@@ -135,5 +158,7 @@ export function usePageMeta({
     locale,
     swedishPath,
     localizedPaths,
+    index,
+    jsonLdText,
   ])
 }

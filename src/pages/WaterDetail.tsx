@@ -3,24 +3,43 @@ import PageHeader from '../components/PageHeader'
 import WaterCard from '../components/WaterCard'
 import { LocaleLink } from '../components/LocaleLink'
 import { useReports, useWaters } from '../i18n/content'
+import { useLocale } from '../i18n/LocaleProvider'
+import { localizePath, schemaLanguage } from '../i18n/locale'
 import { useMessages } from '../i18n/messages'
 import { getById } from '../utils/helpers'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
+import { useMemo } from 'react'
 import { useParams } from 'react-router-dom'
+import { absoluteUrl } from '../config/site'
 
 export default function WaterDetail() {
   const { id } = useParams<{ id: string }>()
+  const locale = useLocale()
   const messages = useMessages()
   const waters = useWaters()
   const reports = useReports()
   const water = id ? getById(waters, id) : undefined
 
+  const jsonLd = useMemo(() => {
+    if (!water) return null
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Place',
+      name: water.name,
+      description: water.description,
+      url: absoluteUrl(localizePath(`/fiskevatten/${water.id}`, locale)),
+      inLanguage: schemaLanguage(locale),
+    }
+  }, [water, locale])
+
   usePageMeta({
-    title: water?.name ?? messages.waters.title,
-    description: water?.description,
+    title: water?.name ?? messages.notFound.title,
+    description: water?.description ?? messages.notFound.description,
     image: water?.image?.src,
-    path: id ? `/fiskevatten/${id}` : undefined,
+    path: water ? `/fiskevatten/${water.id}` : undefined,
+    index: Boolean(water),
+    jsonLd,
   })
 
   if (!water) return <NotFound />

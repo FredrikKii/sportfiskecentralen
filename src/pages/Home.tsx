@@ -6,20 +6,37 @@ import ReportCard from '../components/ReportCard'
 import GuideCard from '../components/GuideCard'
 import Newsletter from '../components/Newsletter'
 import { LocaleLink } from '../components/LocaleLink'
+import { useMemo } from 'react'
+import { SITE_NAME, absoluteUrl } from '../config/site'
 import { useGuides, useReports, useWaters } from '../i18n/content'
+import { useLocale } from '../i18n/LocaleProvider'
+import { localizePath, schemaLanguage } from '../i18n/locale'
 import { useMessages } from '../i18n/messages'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function Home() {
+  const locale = useLocale()
   const messages = useMessages()
   const waters = useWaters()
   const guides = useGuides()
   const reports = useReports()
+  const jsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: absoluteUrl(localizePath('/', locale)),
+      description: messages.home.description,
+      inLanguage: schemaLanguage(locale),
+    }),
+    [locale, messages.home.description],
+  )
 
   usePageMeta({
     title: messages.home.title,
     description: messages.home.description,
     path: '/',
+    jsonLd,
   })
 
   const featuredWaters = waters.slice(0, 6)

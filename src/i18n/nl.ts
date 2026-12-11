@@ -133,7 +133,7 @@ export const reportCopy: Record<string, ReportCopy> = {
       'Het put-and-take-seizoen is in centraal Skåne in volle gang, en de laatste uitzettingen waren sterk, met mooie regenboogforellen en beekforellen.',
       'De ochtenduren geven duidelijk de beste resultaten, vooral op warme dagen. De regenboogforel staat vroeg vaak ondiep en gaat dieper wanneer de zon het water opwarmt.',
       'Powerbait op de bodem is de veiligste keuze voor beginners. Ervaren vissers kunnen kleine spinners en licht spinnvissen langs de rietkant proberen.',
-      'Vergeet niet de lokale regels en de visvergunning te controleren voordat je gaat. Dagstorpssjön en verschillende wateren in de streek vragen een aparte vergunning voor put and take.',
+      'Vergeet niet de lokale regels en de vispas te controleren voordat je gaat. Dagstorpssjön en verschillende wateren in de streek vragen een aparte vispas voor put and take.',
     ],
   },
   'gos-ringsjoarna': {
@@ -275,7 +275,7 @@ export const guideCopy: Record<string, GuideCopy> = {
   },
   dagstorpssjon: {
     title: 'Dagstorpssjön – een verborgen juweel voor baars en snoek',
-    description: 'Dagstorpssjön ligt bij Norra Rörum en is een gewaardeerd water voor snoek en baars. Een visvergunning is nodig.',
+    description: 'Dagstorpssjön ligt bij Norra Rörum en is een gewaardeerd water voor snoek en baars. Een vispas is nodig.',
     sections: [
       { heading: 'Doelsoorten', items: ['Snoek', 'Baars', 'Brasem'] },
       {
@@ -324,7 +324,7 @@ export const guideCopy: Record<string, GuideCopy> = {
     title: 'Put and take in Skåne – perfect voor beginners',
     description: 'Put-and-take-wateren bieden uitgezette regenboogforel en soms beekforel.',
     sections: [
-      { heading: 'Voordelen', items: ['Grote kans op een vangst', 'Past bij gezinnen', 'Vaak volstaat een eenvoudige visvergunning'] },
+      { heading: 'Voordelen', items: ['Grote kans op een vangst', 'Past bij gezinnen', 'Vaak volstaat een eenvoudige vispas'] },
     ],
   },
   'hostfiske-gadda': {
@@ -371,7 +371,7 @@ export const waterCopy: Record<string, WaterCopy> = {
   satoftasjon: {
     description: 'Onderdeel van het Ringsjö-systeem, met dieptes tot ongeveer 17 meter – vooral interessant voor snoekbaars, baars en snoek.',
     bestSeason: 'april–oktober',
-    access: 'Vissen vanaf de oever en vanaf de boot. Hoort bij Ringsjön FVOF – dezelfde visvergunning geldt als voor de overige Ringsjöarna.',
+    access: 'Vissen vanaf de oever en vanaf de boot. Hoort bij Ringsjön FVOF – dezelfde vispas geldt als voor de overige Ringsjöarna.',
     imageAlt: 'Illustratieve afbeelding van Sätoftasjön, bewerkt met AI.',
     content: [
       'Sätoftasjön maakt deel uit van het Ringsjö-systeem en hangt samen met Östra Ringsjön. Het is niet het grootste deel van het systeem, maar een bezoek waard, niet in de laatste plaats omdat hier een deel van het diepste water van Ringsjön ligt, tot ongeveer 17 meter. Dat maakt het meer vooral interessant als je op snoekbaars wilt vissen.',
@@ -421,14 +421,14 @@ export const waterCopy: Record<string, WaterCopy> = {
     description: 'Een voedselrijk bronmeer ten zuidoosten van Sösdala, bekend om het karpervissen en een gevarieerd bestand van roofvis en witvis in een rustige omgeving.',
     region: 'Hässleholm / Sösdala',
     bestSeason: 'mei–oktober',
-    access: 'Privéwater met een beperkt aantal dagvergunningen. Vissen vanaf de oever en vanaf de boot – respecteer lokale regels en perceelgrenzen.',
-    fishingPermitLabel: 'Vergunning en regels',
+    access: 'Privéwater met een beperkt aantal dagpassen. Vissen vanaf de oever en vanaf de boot – respecteer lokale regels en perceelgrenzen.',
+    fishingPermitLabel: 'Vispas en regels',
     imageAlt: 'Bosarpasjön op een zomerdag',
     content: [
       'Bosarpasjön ligt krap tien kilometer ten zuidoosten van Sösdala in de gemeente Hässleholm. Het is een voedselrijk bronmeer met gevarieerde structuur – ondiepe rietbaaien, diepere delen en duidelijke bodem die zowel karper als roofvis ten goede komt.',
       'Witvis domineert het bestand, met soorten als brasem, blankvoorn, zeelt en karper. Het meer is vooral bekend om het karpervissen, maar baars, snoekbaars en snoek zijn er ook. Dobber- en karpervissen liggen voor de hand wanneer je grotere witvis zoekt in ondiepe, begroeide delen.',
       'Het roofvissen kan mooie momenten opleveren, met spinnvissen en verticaal vissen op snoekbaars en baars. Snoek is aanwezig, maar het bestand is dun – vis methodisch langs rietlijnen en op overgangen tussen ondiep en diep water, vooral in de ochtend- en avondschemer.',
-      'Een beperkt aantal vergunningen wordt aan het publiek verkocht. Voor dagvergunningen geldt catch-and-release voor roofvis, en er zijn bijzondere regels over gesloten tijd en terugzetten – lees altijd de actuele voorschriften van de visvereniging van Bosarpasjön voordat je vist.',
+      'Een beperkt aantal vispassen wordt aan het publiek verkocht. Voor dagpassen geldt catch-and-release voor roofvis, en er zijn bijzondere regels over gesloten tijd en terugzetten – lees altijd de actuele voorschriften van de visvereniging van Bosarpasjön voordat je vist.',
     ],
   },
   'lokala-avar': {

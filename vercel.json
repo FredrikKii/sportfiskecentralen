@@ -1,5 +1,18 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/artiklar", "destination": "/rapporter", "permanent": true },
+    { "source": "/artiklar/:path*", "destination": "/rapporter/:path*", "permanent": true },
+    { "source": "/en/artiklar", "destination": "/en/reports", "permanent": true },
+    { "source": "/en/artiklar/:path*", "destination": "/en/reports/:path*", "permanent": true },
+    { "source": "/de/artiklar", "destination": "/de/berichte", "permanent": true },
+    { "source": "/de/artiklar/:path*", "destination": "/de/berichte/:path*", "permanent": true },
+    { "source": "/da/artiklar", "destination": "/da/rapporter", "permanent": true },
+    { "source": "/da/artiklar/:path*", "destination": "/da/rapporter/:path*", "permanent": true },
+    { "source": "/nl/artiklar", "destination": "/nl/verslagen", "permanent": true },
+    { "source": "/nl/artiklar/:path*", "destination": "/nl/verslagen/:path*", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
