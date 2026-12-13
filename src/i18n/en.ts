@@ -232,7 +232,7 @@ export const guideCopy: Record<string, GuideCopy> = {
     intro:
       'When the temperature drops and the lakes start to freeze, it is time to get out the ice rods, deadbait rods and the ice auger. For many anglers, winter is not the end of the season. It is the start of a new one.\n\nIce fishing lets you reach places that otherwise take a boat. Drop-offs, humps and other interesting bottom structure become reachable from the ice, which opens up exciting fishing for perch, pike and zander, among other species.',
     imageAlt: 'Perch on the ice beside an ice hole, with a coloured lure in its mouth',
-    imageCaption: 'Perch caught on the ice, with the lure still in its mouth.',
+    imageCaption: 'Perch caught ice jigging on a balancing lure',
     sections: [
       {
         heading: 'When does the 2026/2027 ice fishing season start?',

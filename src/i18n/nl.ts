@@ -181,7 +181,7 @@ export const guideCopy: Record<string, GuideCopy> = {
     intro:
       'Als de temperatuur daalt en de meren beginnen te bevriezen, is het tijd om ijsvisstokken, hengels voor dood aas en de ijsboor tevoorschijn te halen. Voor veel sportvissers is de winter niet het einde van het seizoen, maar het begin van een nieuw seizoen.\n\nMet ijsvissen bereik je plaatsen die anders een boot vragen. Dieptebreuken, ondieptes en andere interessante bodemstructuren worden vanaf het ijs bereikbaar. Dat opent een spannende visserij op onder meer baars, snoek en snoekbaars.',
     imageAlt: 'Baars op het ijs naast een ijsgat, met een gekleurd kunstaas in de bek',
-    imageCaption: 'Baars op het ijs, met het kunstaas nog in de bek.',
+    imageCaption: 'Tijdens het ijsvissen gevangen baars op een balancer',
     sections: [
       {
         heading: 'Wanneer begint het ijsvisseizoen 2026/2027?',

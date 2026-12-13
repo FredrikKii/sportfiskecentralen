@@ -55,7 +55,7 @@ export const guides: Guide[] = [
     image: {
       imageKey: 'abborre-is',
       alt: 'Abborre på isen intill ett ishål, med ett färgat bete i munnen',
-      caption: 'Abborre tagen på isen, med betet kvar i munnen.',
+      caption: 'Pimpelfiskad abborre på balansare',
       creditId: 'abborre-isfiske-2026',
       width: 1024,
       height: 682,

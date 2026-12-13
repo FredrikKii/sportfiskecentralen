@@ -181,7 +181,7 @@ export const guideCopy: Record<string, GuideCopy> = {
     intro:
       'Wenn die Temperatur sinkt und die Seen zufrieren, ist es Zeit, Pimpelruten, Ruten fürs Köderfischangeln und den Eisbohrer hervorzuholen. Für viele Angler ist der Winter nicht das Ende der Saison, sondern der Beginn einer neuen.\n\nBeim Eisfischen erreichst du Stellen, die sonst ein Boot verlangen. Abbruchkanten, Untiefen und andere interessante Bodenstrukturen werden vom Eis aus zugänglich. Das eröffnet ein spannendes Angeln auf unter anderem Barsch, Hecht und Zander.',
     imageAlt: 'Barsch auf dem Eis neben einem Eisloch, mit einem farbigen Köder im Maul',
-    imageCaption: 'Barsch auf dem Eis, mit dem Köder noch im Maul.',
+    imageCaption: 'Beim Pimpeln gefangener Barsch auf Balancer',
     sections: [
       {
         heading: 'Wann beginnt die Eisfischsaison 2026/2027?',

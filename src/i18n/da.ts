@@ -181,7 +181,7 @@ export const guideCopy: Record<string, GuideCopy> = {
     intro:
       'Når temperaturen falder, og søerne begynder at fryse, er det tid til at finde pimpelstænger, ismedestænger og isbor frem. For mange sportsfiskere er vinteren ikke afslutningen på sæsonen, men begyndelsen på en helt ny.\n\nIsfiskeri giver mulighed for at nå steder, der ellers kræver en båd. Dybdekanter, grunde og andre interessante bundstrukturer bliver tilgængelige fra isen, og det åbner for et spændende fiskeri efter blandt andet aborre, gedde og sandart.',
     imageAlt: 'Aborre på isen ved et ishul, med et farvet agn i munden',
-    imageCaption: 'Aborre taget på isen, med agnen stadig i munden.',
+    imageCaption: 'Pimpelfisket aborre på balancepirk',
     sections: [
       {
         heading: 'Hvornår begynder isfiskesæsonen 2026/2027?',
