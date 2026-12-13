@@ -163,6 +163,80 @@ export const reportCopy: Record<string, ReportCopy> = {
 }
 
 export const guideCopy: Record<string, GuideCopy> = {
+  isfiske: {
+    title: 'Eisfischen 2026/2027 – so bereitest du dich auf das Winterangeln vor',
+    seoTitle: 'Eisfischen 2026/2027',
+    description:
+      'Bereite das Eisfischen 2026/2027 vor. Zum Angeln auf Barsch und Hecht, zur Ausrüstung und dazu, wie dick das Eis sein sollte.',
+    keywords: [
+      'Eisfischen',
+      'Eisfischen 2027',
+      'Winterangeln',
+      'Eisangeln',
+      'Köderfisch auf dem Eis',
+      'Eisfischen auf Barsch',
+      'Eisfischen auf Hecht',
+      'Eisdicke',
+    ],
+    intro:
+      'Wenn die Temperatur sinkt und die Seen zufrieren, ist es Zeit, Pimpelruten, Ruten fürs Köderfischangeln und den Eisbohrer hervorzuholen. Für viele Angler ist der Winter nicht das Ende der Saison, sondern der Beginn einer neuen.\n\nBeim Eisfischen erreichst du Stellen, die sonst ein Boot verlangen. Abbruchkanten, Untiefen und andere interessante Bodenstrukturen werden vom Eis aus zugänglich. Das eröffnet ein spannendes Angeln auf unter anderem Barsch, Hecht und Zander.',
+    imageAlt: 'Barsch auf dem Eis neben einem Eisloch, mit einem farbigen Köder im Maul',
+    imageCaption: 'Barsch auf dem Eis, mit dem Köder noch im Maul.',
+    sections: [
+      {
+        heading: 'Wann beginnt die Eisfischsaison 2026/2027?',
+        body: 'Die Saison unterscheidet sich stark danach, wo in Schweden du bist. In Nordschweden kann sie schon im November beginnen, während Angler in Südschweden oft bis Januar oder Februar warten müssen. In milden Wintern kann Eisfischen im Süden ganz ausbleiben.\n\nKleinere und geschützte Seen frieren oft früher zu als größere, windoffene Gewässer. Mehrere Tage mit Minusgraden sind trotzdem keine Garantie dafür, dass das Eis sicher ist.\n\nPrüfe immer Qualität und Dicke des Eises, bevor du hinausgehst.',
+      },
+      {
+        heading: 'Eisfischen auf Barsch',
+        body: 'Der Barsch gehört im Winter zu den beliebtesten Zielfischen. Mit verhältnismäßig einfacher Ausrüstung kannst du ausgezeichnetes Angeln erleben, sobald du einen aktiven Schwarm gefunden hast.\n\nDrei wirksame Methoden sind:',
+        items: [
+          'Vertikalpilker: Eine klassische Methode, die sich gut eignet, um aktiven Barsch zu suchen.',
+          'Balancer: Eine gute Wahl, wenn du einen Köderfisch nachahmen und auf größere Fische angeln willst.',
+          'Mormyschka: Eine kleinere, feinere Präsentation, die oft gut funktioniert, wenn der Barsch vorsichtig ist.',
+        ],
+        after:
+          'Suche Abbruchkanten, Untiefen und Stellen, an denen harter Boden in weicheres Sediment übergeht. Beginne ruhig nahe am Grund, aber denk daran, dass Barsch auch höher in der Wassersäule jagen kann.\n\nEin tragbares Echolot kann eine wertvolle Hilfe sein, um Fische zu finden und zu sehen, wie sie auf den Köder reagieren.',
+      },
+      {
+        heading: 'Köderfischangeln auf Hecht vom Eis',
+        body: 'Wer größere Raubfische sucht, hat mit dem Köderfischangeln auf Hecht vom Eis eine spannende Möglichkeit. Anders als beim klassischen Pimpeln ist das eine stationärere Methode, bei der der Köderfisch in einer gewählten Tiefe angeboten wird.\n\nInteressante Stellen:',
+        items: [
+          'Abbruchkanten außerhalb von Pflanzenbereichen.',
+          'Flache Flächen in Anschluss an tieferes Wasser.',
+          'Bereiche, in denen sich der Köderfisch im Winter sammelt.',
+          'Unterwasserzungen und andere deutliche Bodenstrukturen.',
+        ],
+        after:
+          'Passe die Position des Köderfischs an die Aktivität der Fische und an den Charakter des Wassers an. Der Hecht jagt nicht immer nahe am Grund, und eine höhere Präsentation kann deshalb wirksam sein.\n\nPrüfe immer, welche Regeln für Köderfisch und für die Anzahl der Ruten am jeweiligen Gewässer gelten.',
+      },
+      {
+        heading: 'Welche Ausrüstung braucht man zum Eisfischen?',
+        body: 'Du musst nicht in aufwendige Ausrüstung investieren, um anzufangen. Für einfacheres Pimpeln auf Barsch reichen eine Pimpelrute, ein paar verschiedene Pilker und ein Eisbohrer weit, zusammen mit der nötigen Sicherheitsausrüstung.\n\nVor der Saison lohnt es sich, Folgendes zu prüfen:',
+        items: [
+          'Eisbohrer und Bohrschneiden.',
+          'Pimpelruten und Ruten fürs Köderfischangeln.',
+          'Schnüre, Vorfächer und Haken.',
+          'Vertikalpilker, Balancer und Mormyschkas.',
+          'Kleidung und Schuhe für den Winter.',
+          'Batterien für Echolot und andere Elektronik.',
+        ],
+        after: 'Ein Angelschlitten kann den Transport der Ausrüstung erleichtern.',
+      },
+      {
+        heading: 'Wie dick sollte das Eis beim Eisfischen sein?',
+        body: 'Der schwedische Eis-Sicherheitsrat (Issäkerhetsrådet) empfiehlt mindestens 10 Zentimeter Kerneis fürs Eisfischen. Wichtig ist, dass die Eisdicke im selben See stark schwanken kann und dass kein Natureis völlig sicher ist.\n\nMeide besonders Bereiche an Zuflüssen, Abflüssen, Engstellen, Brücken und anderen Stellen, an denen das Wasser in Bewegung sein kann.\n\nHab immer Eiskrallen, einen Eisprüfer, eine Rettungsleine, eine Auftriebshilfe, trockene Wechselkleidung und ein Mobiltelefon in einer wasserdichten Hülle dabei. Angel gemeinsam mit jemandem und prüfe das Eis fortlaufend, während du dich bewegst.\n\nDass sich andere Angler auf dem Eis befinden, bedeutet nicht, dass es sicher ist.',
+      },
+      {
+        heading: 'Eisfischen in Südschweden',
+        body: 'In Südschweden ist die Saison oft kürzer und weniger vorhersehbar. Wechselnde Temperaturen, Regen und Wind können die Bedingungen schnell verändern.\n\nIn Skåne gibt es mehrere interessante Gewässer mit Beständen von Barsch, Hecht und Zander, darunter [Ringsjöarna](/fiskevatten/ringsjoarna) und [Sätoftasjön](/fiskevatten/satoftasjon). Kleinere Gewässer wie [Dagstorpssjön](/fiskevatten/dagstorpssjon) und [Tjörnarpssjön](/fiskevatten/tjornarpssjon) können vor dem Winter ebenfalls interessant sein.\n\nPrüfe vor einem Angelausflug sowohl die aktuellen Eisverhältnisse als auch die örtlichen Angelregeln.',
+      },
+      {
+        heading: 'Bereite dich schon jetzt vor',
+        body: 'Nutze die Zeit, Tiefenkarten zu studieren, die Ausrüstung durchzusehen und zu planen, welche Gewässer du im Winter besuchen willst. Wenn du dich vorbereitest, bevor das Eis liegt, bleibt mehr Zeit fürs Angeln selbst, sobald die Bedingungen es zulassen.\n\nDie Saison 2026/2027 kann viele erinnerungswürdige Ausflüge bringen. Denk daran, dass kein Fisch es wert ist, das Leben zu riskieren.\n\nPetri Heil, und passt aufeinander auf dem Eis auf.',
+      },
+    ],
+  },
   'abborrfiske-skane': {
     title: 'Barschangeln in Skåne – eine Anleitung für Einsteiger und erfahrene Angler',
     description:
@@ -453,4 +527,5 @@ export const creditCopy: Record<string, CreditCopy> = {
   'solnedgang-ringsjon-hosten-2026': { title: 'Dämmerung über dem Ringsjön' },
   'abborre-ringsjon-hosten-2026': { title: 'Barsch aus dem Ringsjön' },
   'maskjigg-ringsjon-hosten-2026': { title: 'Gummiköder am Free-Rig' },
+  'abborre-isfiske-2026': { title: 'Barsch auf dem Eis' },
 }

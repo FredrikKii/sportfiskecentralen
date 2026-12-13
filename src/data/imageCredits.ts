@@ -95,6 +95,15 @@ export const imageCredits: ImageCreditData[] = [
     licenseUrl: '/credits',
   },
   {
+    id: 'abborre-isfiske-2026',
+    title: 'Abborre på isen',
+    author: 'Fredrik Eriksson',
+    sourceName: 'Sportfiskecentralen',
+    sourceUrl: '/guider/isfiske',
+    license: 'Egen bild',
+    licenseUrl: '/credits',
+  },
+  {
     id: 'vaxsjon-hero',
     title: 'Vaxsjön',
     author: 'Jorchr',

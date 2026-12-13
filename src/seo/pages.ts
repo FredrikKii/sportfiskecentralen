@@ -155,7 +155,14 @@ export function seoDocument(swedishPath: string, locale: Locale): SeoDocument | 
     const source = guides.find((item) => item.id === guideMatch[1])
     if (!source) return null
     const overlay = contentFor(locale)?.guideCopy[source.id]
-    return shell(locale, path, overlay?.title ?? source.title, overlay?.description ?? source.description)
+    const page = shell(
+      locale,
+      path,
+      overlay?.seoTitle ?? source.seoTitle ?? overlay?.title ?? source.title,
+      overlay?.description ?? source.description,
+    )
+    page.keywords = overlay?.keywords ?? source.keywords
+    return page
   }
 
   return null

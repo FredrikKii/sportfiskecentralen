@@ -15,6 +15,7 @@ const terms: Record<string, Record<Locale, string>> = {
   Spinnfiske: { sv: 'Spinnfiske', en: 'Spin fishing', de: 'Spinnfischen', da: 'Spinnefiskeri', nl: 'Spinnvissen' },
   Mete: { sv: 'Mete', en: 'Float fishing', de: 'Posenangeln', da: 'Flådfiskeri', nl: 'Dobbervissen' },
   Pimpelfiske: { sv: 'Pimpelfiske', en: 'Ice fishing', de: 'Eisangeln', da: 'Isfiskeri', nl: 'IJsvissen' },
+  Isfiske: { sv: 'Isfiske', en: 'Ice fishing', de: 'Eisfischen', da: 'Isfiskeri', nl: 'IJsvissen' },
   Trolling: { sv: 'Trolling', en: 'Trolling', de: 'Trolling', da: 'Trolling', nl: 'Trollen' },
   Vertikalfiske: {
     sv: 'Vertikalfiske',

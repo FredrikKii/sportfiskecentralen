@@ -7,18 +7,114 @@ export interface GuideSection {
   heading: string
   body?: string
   items?: string[]
+  after?: string
   table?: GuideTableRow[]
+}
+
+export interface GuideImage {
+  imageKey: string
+  alt: string
+  caption: string
+  creditId?: string
+  width: number
+  height: number
 }
 
 export interface Guide {
   id: string
   title: string
+  seoTitle?: string
   description: string
+  keywords?: string[]
   category: string
+  intro?: string
+  image?: GuideImage
   sections: GuideSection[]
 }
 
 export const guides: Guide[] = [
+  {
+    id: 'isfiske',
+    title: 'Isfiske 2026/2027 – så förbereder du dig inför vinterns fiske',
+    seoTitle: 'Isfiske 2026/2027',
+    description:
+      'Förbered isfisket 2026/2027. Om pimpelfiske och ismete efter abborre och gädda, utrustning och hur tjock isen bör vara.',
+    keywords: [
+      'Isfiske',
+      'Isfiske 2027',
+      'vinterfiske',
+      'pimpelfiske',
+      'ismete',
+      'isfiske abborre',
+      'isfiske gädda',
+      'istjocklek',
+    ],
+    category: 'Isfiske',
+    intro:
+      'När temperaturen sjunker och sjöarna börjar frysa är det dags att plocka fram pimpelspön, ismetespön och isborr. För många sportfiskare innebär vintern inte slutet på fiskesäsongen, utan början på en helt ny.\n\nIsfiske ger oss möjlighet att nå platser som annars kräver tillgång till båt. Djupbranter, grundtoppar och andra intressanta bottenstrukturer blir tillgängliga från isen, vilket öppnar upp för ett spännande fiske efter bland annat abborre, gädda och gös.',
+    image: {
+      imageKey: 'abborre-is',
+      alt: 'Abborre på isen intill ett ishål, med ett färgat bete i munnen',
+      caption: 'Abborre tagen på isen, med betet kvar i munnen.',
+      creditId: 'abborre-isfiske-2026',
+      width: 1024,
+      height: 682,
+    },
+    sections: [
+      {
+        heading: 'När börjar isfiskesäsongen 2026/2027?',
+        body: 'Isfiskesäsongen varierar kraftigt beroende på var i Sverige du befinner dig. I norra Sverige kan säsongen börja redan under november, medan sportfiskare i södra Sverige ofta får vänta till januari eller februari. Under milda vintrar kan möjligheterna till isfiske i söder utebli helt.\n\nMindre och skyddade sjöar fryser ofta tidigare än större, vindutsatta vatten. Däremot är flera dygn med minusgrader ingen garanti för att isen är säker.\n\nKontrollera alltid isens kvalitet och tjocklek innan du ger dig ut.',
+      },
+      {
+        heading: 'Isfiske efter abborre',
+        body: 'Abborren är en av våra mest populära arter att fiska efter under vintern. Med relativt enkel utrustning kan du uppleva ett fantastiskt fiske när du väl hittar ett aktivt stim.\n\nTre effektiva metoder är:',
+        items: [
+          'Vertikalpirk: En klassisk metod som lämpar sig väl för att söka efter aktiv abborre.',
+          'Balanspirk: Ett bra alternativ när du vill imitera en betesfisk och rikta fisket mot större individer.',
+          'Mormyska: En mindre och mer finstämd presentation som ofta fungerar bra när abborren är försiktig.',
+        ],
+        after:
+          'Leta efter djupbranter, grundtoppar och områden där hård botten övergår till mjukare sediment. Börja gärna nära botten, men glöm inte att abborren även kan jaga högre upp i vattenmassan.\n\nEtt portabelt ekolod kan vara ett värdefullt hjälpmedel för att hitta fisk och se hur den reagerar på betet.',
+      },
+      {
+        heading: 'Ismete efter gädda',
+        body: 'För dig som är ute efter större rovfisk är ismete efter gädda ett spännande alternativ. Till skillnad från traditionellt pimpelfiske är ismete en mer stationär metod där betesfisken presenteras på ett utvalt djup.\n\nIntressanta platser att undersöka är:',
+        items: [
+          'Djupkanter utanför vegetationsområden.',
+          'Grundflak i anslutning till djupare vatten.',
+          'Områden där betesfisken samlas under vintern.',
+          'Undervattensuddar och andra tydliga bottenstrukturer.',
+        ],
+        after:
+          'Anpassa betesfiskens placering efter fiskens aktivitet och vattnets karaktär. Gäddan jagar inte alltid nära botten, och en högre presentation kan därför vara effektiv.\n\nKontrollera alltid vilka regler som gäller för betesfisk och antal spön i det aktuella vattnet.',
+      },
+      {
+        heading: 'Vilken utrustning behöver man för isfiske?',
+        body: 'Du behöver inte investera i avancerad utrustning för att komma igång. För ett enklare pimpelfiske efter abborre räcker det långt med ett pimpelspö, några olika pirkar och en isborr, utöver den nödvändiga säkerhetsutrustningen.\n\nInför säsongen är det bra att kontrollera:',
+        items: [
+          'Isborr och borrskär.',
+          'Pimpelspön och ismetespön.',
+          'Fiskelinor, tafsar och krokar.',
+          'Vertikalpirkar, balanspirkar och mormyskor.',
+          'Vinteranpassade kläder och skor.',
+          'Batterier till ekolod och annan elektronik.',
+        ],
+        after: 'En fiskepulka kan också underlätta transporten av utrustningen.',
+      },
+      {
+        heading: 'Hur tjock ska isen vara vid isfiske?',
+        body: 'Issäkerhetsrådet rekommenderar minst 10 centimeter kärnis för isfiske. Det är dock viktigt att förstå att istjockleken kan variera kraftigt inom samma sjö och att ingen naturis är helt säker.\n\nUndvik särskilt områden kring inlopp, utlopp, sund, broar och andra platser där vattnet kan vara i rörelse.\n\nHa alltid med dig isdubbar, ispik, räddningslina, flythjälp, torra reservkläder och en mobiltelefon i vattentätt fodral. Fiska tillsammans med någon och kontrollera isen kontinuerligt under förflyttning.\n\nAtt andra fiskare befinner sig på isen betyder inte att den är säker.',
+      },
+      {
+        heading: 'Isfiske i södra Sverige',
+        body: 'I södra Sverige är isfiskesäsongen ofta kortare och mer oförutsägbar. Växlande temperaturer, regn och vind kan snabbt förändra förutsättningarna.\n\nI Skåne finns flera intressanta fiskevatten med bestånd av abborre, gädda och gös, bland annat [Ringsjöarna](/fiskevatten/ringsjoarna) och [Sätoftasjön](/fiskevatten/satoftasjon). Mindre vatten som [Dagstorpssjön](/fiskevatten/dagstorpssjon) och [Tjörnarpssjön](/fiskevatten/tjornarpssjon) kan också vara intressanta att undersöka inför vintern.\n\nDet är dock viktigt att kontrollera både aktuella isförhållanden och lokala fiskeregler innan ett fiskepass planeras.',
+      },
+      {
+        heading: 'Förbered dig redan nu',
+        body: 'Passa på att studera djupkartor, se över utrustningen och planera vilka vatten du vill besöka under vintern. Genom att förbereda dig innan isarna lägger sig kan du lägga mer tid på själva fisket när förhållandena väl tillåter det.\n\nIsfiskesäsongen 2026/2027 kan bjuda på många minnesvärda fiskepass. Men kom ihåg att ingen fisk är värd att riskera livet för.\n\nSkitfiske och ta hand om er på isarna!',
+      },
+    ],
+  },
   {
     id: 'abborrfiske-skane',
     title: 'Abborrfiske i Skåne – en guide för nybörjare och erfarna sportfiskare',

@@ -163,6 +163,80 @@ export const reportCopy: Record<string, ReportCopy> = {
 }
 
 export const guideCopy: Record<string, GuideCopy> = {
+  isfiske: {
+    title: 'IJsvissen 2026/2027 – zo bereid je je voor op het wintervissen',
+    seoTitle: 'IJsvissen 2026/2027',
+    description:
+      'Bereid het ijsvissen van 2026/2027 voor. Over jiggen en dood aas op baars en snoek, de uitrusting en hoe dik het ijs moet zijn.',
+    keywords: [
+      'IJsvissen',
+      'IJsvissen 2027',
+      'wintervissen',
+      'verticaal ijsvissen',
+      'dood aas op het ijs',
+      'ijsvissen op baars',
+      'ijsvissen op snoek',
+      'ijsdikte',
+    ],
+    intro:
+      'Als de temperatuur daalt en de meren beginnen te bevriezen, is het tijd om ijsvisstokken, hengels voor dood aas en de ijsboor tevoorschijn te halen. Voor veel sportvissers is de winter niet het einde van het seizoen, maar het begin van een nieuw seizoen.\n\nMet ijsvissen bereik je plaatsen die anders een boot vragen. Dieptebreuken, ondieptes en andere interessante bodemstructuren worden vanaf het ijs bereikbaar. Dat opent een spannende visserij op onder meer baars, snoek en snoekbaars.',
+    imageAlt: 'Baars op het ijs naast een ijsgat, met een gekleurd kunstaas in de bek',
+    imageCaption: 'Baars op het ijs, met het kunstaas nog in de bek.',
+    sections: [
+      {
+        heading: 'Wanneer begint het ijsvisseizoen 2026/2027?',
+        body: 'Het seizoen verschilt sterk, afhankelijk van waar je in Zweden bent. In het noorden van Zweden kan het seizoen al in november beginnen, terwijl sportvissers in het zuiden vaak tot januari of februari moeten wachten. In zachte winters kan ijsvissen in het zuiden helemaal uitblijven.\n\nKleinere en beschutte meren vriezen vaak eerder dicht dan grotere, winderige wateren. Meerdere nachten met vorst zijn toch geen garantie dat het ijs veilig is.\n\nControleer altijd de kwaliteit en de dikte van het ijs voordat je het ijs op gaat.',
+      },
+      {
+        heading: 'IJsvissen op baars',
+        body: 'De baars is een van de populairste soorten om in de winter op te vissen. Met betrekkelijk eenvoudig materiaal kun je uitstekend vissen zodra je een actieve school hebt gevonden.\n\nDrie effectieve methoden zijn:',
+        items: [
+          'Verticale jig: Een klassieke methode die goed werkt als je actieve baars zoekt.',
+          'Balancer: Een goed alternatief als je een prooivis wilt imiteren en op grotere vissen vist.',
+          'Mormyshka: Een kleinere, fijnere presentatie die vaak goed werkt als de baars voorzichtig is.',
+        ],
+        after:
+          'Zoek dieptebreuken, ondieptes en plekken waar een harde bodem overgaat in zachter sediment. Begin gerust dicht bij de bodem, maar vergeet niet dat baars ook hoger in de waterkolom kan jagen.\n\nEen draagbare echolood kan een waardevol hulpmiddel zijn om vis te vinden en te zien hoe die op het aas reageert.',
+      },
+      {
+        heading: 'Dood aas op snoek vanaf het ijs',
+        body: 'Wie op grotere roofvis uit is, heeft met dood aas op snoek vanaf het ijs een spannend alternatief. Anders dan bij traditioneel verticaal vissen is dit een stationairdere methode, waarbij de prooivis op een gekozen diepte wordt aangeboden.\n\nInteressante plaatsen:',
+        items: [
+          'Dieptebreuken buiten vegetatie.',
+          'Ondiepe platen die aansluiten op dieper water.',
+          'Plekken waar de prooivis zich in de winter verzamelt.',
+          'Onderwaterpunten en andere duidelijke bodemstructuren.',
+        ],
+        after:
+          'Pas de positie van de prooivis aan de activiteit van de vis en het karakter van het water aan. Snoek jaagt niet altijd dicht bij de bodem, en een hogere presentatie kan daarom effectief zijn.\n\nControleer altijd welke regels gelden voor aasvis en voor het aantal hengels op het water waar je vist.',
+      },
+      {
+        heading: 'Welke uitrusting heb je nodig voor ijsvissen?',
+        body: 'Je hoeft niet in geavanceerd materiaal te investeren om te beginnen. Voor eenvoudiger verticaal vissen op baars kom je een heel eind met een ijsvisstok, een paar verschillende jigs en een ijsboor, naast de noodzakelijke veiligheidsuitrusting.\n\nVoor het seizoen is het goed om dit te controleren:',
+        items: [
+          'IJsboor en boormessen.',
+          'IJsvisstokken en hengels voor dood aas.',
+          'Vislijnen, onderlijnen en haken.',
+          'Verticale jigs, balancers en mormyshka’s.',
+          'Kleding en schoenen voor de winter.',
+          'Batterijen voor de echolood en andere elektronica.',
+        ],
+        after: 'Een visslee kan het vervoer van de uitrusting ook makkelijker maken.',
+      },
+      {
+        heading: 'Hoe dik moet het ijs zijn bij ijsvissen?',
+        body: 'De Zweedse ijsveiligheidsraad (Issäkerhetsrådet) adviseert minstens 10 centimeter kernijs voor ijsvissen. Het is belangrijk te begrijpen dat de dikte op hetzelfde meer sterk kan verschillen en dat geen enkel natuurijs volledig veilig is.\n\nVermijd in het bijzonder gebieden bij inlaten, uitlaten, nauwe doorgangen, bruggen en andere plaatsen waar het water in beweging kan zijn.\n\nNeem altijd ijspriemen, een ijsprik, een reddingslijn, een drijfhulpmiddel, droge reservekleding en een mobiele telefoon in een waterdichte hoes mee. Vis samen met iemand en controleer het ijs voortdurend terwijl je je verplaatst.\n\nDat er andere vissers op het ijs zijn, betekent niet dat het veilig is.',
+      },
+      {
+        heading: 'IJsvissen in het zuiden van Zweden',
+        body: 'In het zuiden van Zweden is het seizoen vaak korter en minder voorspelbaar. Wisselende temperaturen, regen en wind kunnen de omstandigheden snel veranderen.\n\nIn Skåne liggen verschillende interessante viswateren met bestanden van baars, snoek en snoekbaars, waaronder [Ringsjöarna](/fiskevatten/ringsjoarna) en [Sätoftasjön](/fiskevatten/satoftasjon). Kleinere wateren zoals [Dagstorpssjön](/fiskevatten/dagstorpssjon) en [Tjörnarpssjön](/fiskevatten/tjornarpssjon) kunnen voor de winter ook de moeite waard zijn om te bekijken.\n\nControleer zowel de actuele ijsomstandigheden als de lokale visregels voordat je een sessie plant.',
+      },
+      {
+        heading: 'Bereid je nu al voor',
+        body: 'Gebruik de tijd om dieptekaarten te bestuderen, de uitrusting na te kijken en te plannen welke wateren je in de winter wilt bezoeken. Als je je voorbereidt voordat het ijs ligt, kun je meer tijd aan het vissen zelf besteden zodra de omstandigheden het toelaten.\n\nHet ijsvisseizoen 2026/2027 kan veel gedenkwaardige sessies opleveren. Onthoud dat geen enkele vis het waard is om je leven voor te riskeren.\n\nStrakke lijnen, en let op elkaar op het ijs.',
+      },
+    ],
+  },
   'abborrfiske-skane': {
     title: 'Baarsvissen in Skåne – een gids voor beginners en ervaren vissers',
     description:
@@ -452,4 +526,5 @@ export const creditCopy: Record<string, CreditCopy> = {
   'solnedgang-ringsjon-hosten-2026': { title: 'Schemering boven Ringsjön' },
   'abborre-ringsjon-hosten-2026': { title: 'Baars uit Ringsjön' },
   'maskjigg-ringsjon-hosten-2026': { title: 'Rubberen kunstaas op een free-rig' },
+  'abborre-isfiske-2026': { title: 'Baars op het ijs' },
 }

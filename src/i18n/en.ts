@@ -21,12 +21,18 @@ export interface SectionCopy {
   heading: string
   body?: string
   items?: string[]
+  after?: string
   table?: { label: string; value: string }[]
 }
 
 export interface GuideCopy {
   title: string
+  seoTitle?: string
   description: string
+  keywords?: string[]
+  intro?: string
+  imageAlt?: string
+  imageCaption?: string
   sections: SectionCopy[]
 }
 
@@ -208,6 +214,80 @@ export const reportCopy: Record<string, ReportCopy> = {
 }
 
 export const guideCopy: Record<string, GuideCopy> = {
+  isfiske: {
+    title: 'Ice fishing 2026/2027 – how to prepare for the winter season',
+    seoTitle: 'Ice fishing 2026/2027',
+    description:
+      'Prepare for ice fishing in 2026/2027. Jigging and deadbaiting for perch and pike, the kit you need, and how thick the ice should be.',
+    keywords: [
+      'Ice fishing',
+      'Ice fishing 2027',
+      'winter fishing',
+      'ice jigging',
+      'deadbaiting through the ice',
+      'ice fishing for perch',
+      'ice fishing for pike',
+      'ice thickness',
+    ],
+    intro:
+      'When the temperature drops and the lakes start to freeze, it is time to get out the ice rods, deadbait rods and the ice auger. For many anglers, winter is not the end of the season. It is the start of a new one.\n\nIce fishing lets you reach places that otherwise take a boat. Drop-offs, humps and other interesting bottom structure become reachable from the ice, which opens up exciting fishing for perch, pike and zander, among other species.',
+    imageAlt: 'Perch on the ice beside an ice hole, with a coloured lure in its mouth',
+    imageCaption: 'Perch caught on the ice, with the lure still in its mouth.',
+    sections: [
+      {
+        heading: 'When does the 2026/2027 ice fishing season start?',
+        body: 'The ice fishing season varies a great deal depending on where in Sweden you are. In northern Sweden the season can start as early as November, while anglers in southern Sweden often have to wait until January or February. In mild winters, ice fishing in the south may not be possible at all.\n\nSmaller, sheltered lakes often freeze earlier than larger, windswept waters. Several nights below freezing are still no guarantee that the ice is safe.\n\nAlways check the quality and thickness of the ice before you go out.',
+      },
+      {
+        heading: 'Ice fishing for perch',
+        body: 'Perch is one of the most popular species to fish for in winter. With fairly simple tackle you can have excellent fishing once you find an active shoal.\n\nThree effective methods are:',
+        items: [
+          'Vertical jig: A classic method that works well when you are searching for active perch.',
+          'Balancing lure: A good choice when you want to imitate a baitfish and fish for larger fish.',
+          'Mormyshka: A smaller, more delicate presentation that often works well when the perch are cautious.',
+        ],
+        after:
+          'Look for drop-offs, humps and places where hard bottom turns into softer sediment. Start near the bottom, but remember that perch can also hunt higher in the water column.\n\nA portable fishfinder can be a useful aid for finding fish and seeing how they react to the lure.',
+      },
+      {
+        heading: 'Deadbaiting for pike through the ice',
+        body: 'If you are after larger predators, deadbaiting for pike through the ice is an exciting option. Unlike traditional ice jigging, it is a more stationary method, where the baitfish is presented at a chosen depth.\n\nPlaces worth checking:',
+        items: [
+          'Drop-off edges outside areas of vegetation.',
+          'Shallow flats next to deeper water.',
+          'Areas where the baitfish gather in winter.',
+          'Underwater points and other clear bottom structure.',
+        ],
+        after:
+          'Match the position of the baitfish to how active the fish are and to the character of the water. Pike do not always hunt close to the bottom, so a higher presentation can be effective.\n\nAlways check the rules for baitfish and for the number of rods on the water you are fishing.',
+      },
+      {
+        heading: 'What tackle do you need for ice fishing?',
+        body: 'You do not need to invest in advanced tackle to get started. For simpler ice jigging for perch, an ice rod, a few different jigs and an ice auger go a long way, together with the necessary safety kit.\n\nBefore the season, it is worth checking:',
+        items: [
+          'Ice auger and auger blades.',
+          'Ice rods and deadbait rods.',
+          'Fishing line, leaders and hooks.',
+          'Vertical jigs, balancing lures and mormyshkas.',
+          'Clothes and boots suited to winter.',
+          'Batteries for the fishfinder and other electronics.',
+        ],
+        after: 'An ice sled can also make it easier to carry the tackle.',
+      },
+      {
+        heading: 'How thick should the ice be for ice fishing?',
+        body: 'The Swedish Ice Safety Council (Issäkerhetsrådet) recommends at least 10 centimetres of clear, solid ice (kärnis) for ice fishing. It is important to understand that the thickness can vary a great deal on the same lake, and that no natural ice is completely safe.\n\nTake particular care to avoid areas around inlets, outlets, narrows, bridges and other places where the water may be moving.\n\nAlways carry ice claws, an ice chisel, a throw rope, flotation, dry spare clothes and a mobile phone in a waterproof case. Fish with someone else, and keep checking the ice as you move.\n\nOther anglers being out on the ice does not mean that it is safe.',
+      },
+      {
+        heading: 'Ice fishing in southern Sweden',
+        body: 'In southern Sweden the ice fishing season is often shorter and less predictable. Changing temperatures, rain and wind can alter the conditions quickly.\n\nSkåne has several interesting waters with stocks of perch, pike and zander, including [Ringsjöarna](/fiskevatten/ringsjoarna) and [Sätoftasjön](/fiskevatten/satoftasjon). Smaller waters such as [Dagstorpssjön](/fiskevatten/dagstorpssjon) and [Tjörnarpssjön](/fiskevatten/tjornarpssjon) can also be worth looking at before winter.\n\nIt is important to check both the current ice conditions and the local fishing rules before you plan a session.',
+      },
+      {
+        heading: 'Prepare now',
+        body: 'Take the chance to study depth maps, go through your tackle and decide which waters you want to visit during the winter. If you prepare before the ice forms, you can spend more time fishing once the conditions allow it.\n\nThe 2026/2027 ice fishing season can offer many memorable sessions. Remember that no fish is worth risking your life for.\n\nTight lines, and look after each other on the ice.',
+      },
+    ],
+  },
   'abborrfiske-skane': {
     title: 'Perch fishing in Skåne – a guide for beginners and experienced anglers',
     description:
@@ -531,4 +611,5 @@ export const creditCopy: Record<string, CreditCopy> = {
   'solnedgang-ringsjon-hosten-2026': { title: 'Dusk over Ringsjön' },
   'abborre-ringsjon-hosten-2026': { title: 'Perch from Ringsjön' },
   'maskjigg-ringsjon-hosten-2026': { title: 'Soft plastic on a free-rig' },
+  'abborre-isfiske-2026': { title: 'Perch on the ice' },
 }

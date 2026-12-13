@@ -52,6 +52,7 @@ function patchSection(section: GuideSection, copy?: SectionCopy): GuideSection {
     heading: copy.heading,
     body: copy.body ?? section.body,
     items: copy.items ?? section.items,
+    after: copy.after ?? section.after,
     table: copy.table ?? section.table,
   }
 }
@@ -65,8 +66,18 @@ export function localizeGuide(guide: Guide, locale: Locale): Guide {
   return {
     ...guide,
     title: copy.title,
+    seoTitle: copy.seoTitle ?? guide.seoTitle,
     description: copy.description,
+    keywords: copy.keywords ?? guide.keywords,
+    intro: copy.intro ?? guide.intro,
     category: translateTerm(guide.category, locale),
+    image: guide.image
+      ? {
+          ...guide.image,
+          alt: copy.imageAlt ?? guide.image.alt,
+          caption: copy.imageCaption ?? guide.image.caption,
+        }
+      : guide.image,
     sections: guide.sections.map((section, index) => patchSection(section, copy.sections[index])),
   }
 }

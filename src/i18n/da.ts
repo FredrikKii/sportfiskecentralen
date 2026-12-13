@@ -163,6 +163,80 @@ export const reportCopy: Record<string, ReportCopy> = {
 }
 
 export const guideCopy: Record<string, GuideCopy> = {
+  isfiske: {
+    title: 'Isfiskeri 2026/2027 – sådan forbereder du dig til vinterens fiskeri',
+    seoTitle: 'Isfiskeri 2026/2027',
+    description:
+      'Forbered isfiskeriet 2026/2027. Om pimpelfiskeri og ismede efter aborre og gedde, udstyr og hvor tyk isen bør være.',
+    keywords: [
+      'Isfiskeri',
+      'Isfiskeri 2027',
+      'vinterfiskeri',
+      'pimpelfiskeri',
+      'ismede',
+      'isfiskeri aborre',
+      'isfiskeri gedde',
+      'istykkelse',
+    ],
+    intro:
+      'Når temperaturen falder, og søerne begynder at fryse, er det tid til at finde pimpelstænger, ismedestænger og isbor frem. For mange sportsfiskere er vinteren ikke afslutningen på sæsonen, men begyndelsen på en helt ny.\n\nIsfiskeri giver mulighed for at nå steder, der ellers kræver en båd. Dybdekanter, grunde og andre interessante bundstrukturer bliver tilgængelige fra isen, og det åbner for et spændende fiskeri efter blandt andet aborre, gedde og sandart.',
+    imageAlt: 'Aborre på isen ved et ishul, med et farvet agn i munden',
+    imageCaption: 'Aborre taget på isen, med agnen stadig i munden.',
+    sections: [
+      {
+        heading: 'Hvornår begynder isfiskesæsonen 2026/2027?',
+        body: 'Sæsonen varierer meget, alt efter hvor i Sverige du er. I det nordlige Sverige kan sæsonen begynde allerede i november, mens sportsfiskere i det sydlige Sverige ofte må vente til januar eller februar. I milde vintre kan isfiskeriet i syd helt udeblive.\n\nMindre og beskyttede søer fryser ofte tidligere end større, vindudsatte vande. Flere døgn med frost er dog ingen garanti for, at isen er sikker.\n\nKontrollér altid isens kvalitet og tykkelse, før du går ud.',
+      },
+      {
+        heading: 'Isfiskeri efter aborre',
+        body: 'Aborren er en af de mest populære arter at fiske efter om vinteren. Med forholdsvis enkelt udstyr kan du opleve et fremragende fiskeri, når du først finder en aktiv stime.\n\nTre effektive metoder er:',
+        items: [
+          'Vertikalpirk: En klassisk metode, der egner sig godt til at søge efter aktiv aborre.',
+          'Balancepirk: Et godt alternativ, når du vil efterligne en byttefisk og fiske efter større individer.',
+          'Mormyshka: En mindre og mere finstemt præsentation, som ofte virker godt, når aborren er forsigtig.',
+        ],
+        after:
+          'Led efter dybdekanter, grunde og områder, hvor hård bund går over i blødere sediment. Begynd gerne tæt på bunden, men husk, at aborren også kan jage højere oppe i vandmassen.\n\nEt bærbart ekkolod kan være en værdifuld hjælp til at finde fisk og se, hvordan den reagerer på agnen.',
+      },
+      {
+        heading: 'Ismede efter gedde',
+        body: 'For dig, der er ude efter større rovfisk, er ismede efter gedde et spændende alternativ. I modsætning til traditionelt pimpelfiskeri er ismede en mere stationær metode, hvor byttefisken præsenteres i en valgt dybde.\n\nInteressante steder at undersøge er:',
+        items: [
+          'Dybdekanter uden for vegetationsområder.',
+          'Flade grunde i tilknytning til dybere vand.',
+          'Områder, hvor byttefisken samles om vinteren.',
+          'Undervandstanger og andre tydelige bundstrukturer.',
+        ],
+        after:
+          'Tilpas byttefiskens placering efter fiskens aktivitet og vandets karakter. Gedden jager ikke altid tæt på bunden, og en højere præsentation kan derfor være effektiv.\n\nKontrollér altid, hvilke regler der gælder for byttefisk og antal stænger i det pågældende vand.',
+      },
+      {
+        heading: 'Hvilket udstyr skal man bruge til isfiskeri?',
+        body: 'Du behøver ikke investere i avanceret udstyr for at komme i gang. Til et enklere pimpelfiskeri efter aborre rækker en pimpelstang, nogle forskellige pirk og et isbor langt, ud over det nødvendige sikkerhedsudstyr.\n\nInden sæsonen er det godt at kontrollere:',
+        items: [
+          'Isbor og borskær.',
+          'Pimpelstænger og ismedestænger.',
+          'Fiskeliner, tavser og kroge.',
+          'Vertikalpirke, balancepirke og mormyshkaer.',
+          'Tøj og sko til vinteren.',
+          'Batterier til ekkolod og anden elektronik.',
+        ],
+        after: 'En fiskepulk kan også gøre det lettere at transportere udstyret.',
+      },
+      {
+        heading: 'Hvor tyk skal isen være ved isfiskeri?',
+        body: 'Issäkerhetsrådet anbefaler mindst 10 centimeter kerneis til isfiskeri. Det er dog vigtigt at forstå, at istykkelsen kan variere meget i den samme sø, og at ingen naturis er helt sikker.\n\nUndgå især områder ved indløb, udløb, sund, broer og andre steder, hvor vandet kan være i bevægelse.\n\nHav altid ispigge, issyle, redningsline, flydemiddel, tørt reservetøj og en mobiltelefon i et vandtæt etui med. Fisk sammen med nogen, og kontrollér isen løbende, mens du bevæger dig.\n\nAt andre fiskere befinder sig på isen, betyder ikke, at den er sikker.',
+      },
+      {
+        heading: 'Isfiskeri i det sydlige Sverige',
+        body: 'I det sydlige Sverige er sæsonen ofte kortere og mere uforudsigelig. Skiftende temperaturer, regn og vind kan hurtigt ændre forudsætningerne.\n\nI Skåne findes der flere interessante fiskevande med bestande af aborre, gedde og sandart, blandt andet [Ringsjöarna](/fiskevatten/ringsjoarna) og [Sätoftasjön](/fiskevatten/satoftasjon). Mindre vande som [Dagstorpssjön](/fiskevatten/dagstorpssjon) og [Tjörnarpssjön](/fiskevatten/tjornarpssjon) kan også være interessante at undersøge inden vinteren.\n\nDet er vigtigt at kontrollere både de aktuelle isforhold og de lokale fiskeregler, før et fiskepas planlægges.',
+      },
+      {
+        heading: 'Forbered dig allerede nu',
+        body: 'Brug tiden til at studere dybdekort, gennemgå udstyret og planlægge, hvilke vande du vil besøge i løbet af vinteren. Ved at forberede dig, inden isen lægger sig, kan du bruge mere tid på selve fiskeriet, når forholdene tillader det.\n\nIsfiskesæsonen 2026/2027 kan byde på mange mindeværdige ture. Husk, at ingen fisk er værd at risikere livet for.\n\nKnæk og bræk, og pas på hinanden på isen.',
+      },
+    ],
+  },
   'abborrfiske-skane': {
     title: 'Abborfiskeri i Skåne – en guide for begyndere og erfarne',
     description:
@@ -452,4 +526,5 @@ export const creditCopy: Record<string, CreditCopy> = {
   'solnedgang-ringsjon-hosten-2026': { title: 'Skumring over Ringsjön' },
   'abborre-ringsjon-hosten-2026': { title: 'Aborre fra Ringsjön' },
   'maskjigg-ringsjon-hosten-2026': { title: 'Gummiagn på free-rig' },
+  'abborre-isfiske-2026': { title: 'Aborre på isen' },
 }
